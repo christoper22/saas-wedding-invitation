@@ -19,6 +19,7 @@
   --brand-putih: #FFFFFF;        /* kartu */
   --brand-abu: #5C5A66;          /* teks sekunder */
   --brand-pasir: #E7E0D5;        /* garis/pembatas */
+  --brand-wa: #25D366;           /* Hijau WA — HANYA tombol channel chat */
   --brand-font-display: 'Playfair Display', Georgia, serif;
   --brand-font-body: Inter, sans-serif;
 }
@@ -75,11 +76,13 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 }
 .button.primary { background: var(--brand-tinta); color: #fff; }
 .button.primary:hover { background: var(--brand-tinta-hover); }
-.button.secondary {
-  background: transparent;
-  color: var(--brand-tinta);
-  border: 1px solid var(--brand-tinta);
-}
+/* Tombol terang — dipakai di atas panel Tinta (penutup), teks Tinta di atas Putih. */
+.button-light { background: var(--brand-putih); color: var(--brand-tinta); }
+.button-light:hover { background: var(--brand-kertas); }
+/* Tombol chat WhatsApp — Hijau WA dengan teks Tinta (kontras ~6.6:1).
+   Dipakai HANYA untuk channel chat. Saat nonaktif (nomor belum ada), redup. */
+.button-whatsapp { background: var(--brand-wa); color: var(--brand-tinta); }
+.button-whatsapp:disabled { opacity: 0.55; cursor: not-allowed; }
 .button-small { padding: 10px 16px; min-height: 48px; }
 .text-link {
   display: inline-block;
@@ -134,14 +137,14 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
   text-transform: uppercase;
 }
 .hero h1 {
-  font-size: clamp(3.4rem, 15vw, 6rem);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 16px 0 8px;
   overflow-wrap: anywhere;
 }
 .hero .lead { margin: 16px auto 0; }
-.hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.hero-cta { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 28px; }
 .hero-cta .button { width: 100%; }
 .hero-note { font-size: 0.8rem; color: var(--brand-abu); margin-top: 20px; }
 /* Seni hero adalah SENI TEMA "Senja di Taman" (matahari & bukit) — ia
@@ -228,7 +231,7 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--brand-pasir);
+  background: var(--brand-kertas);
   color: var(--brand-tinta);
   font-family: var(--brand-font-display);
   font-size: 1.6rem;
@@ -277,23 +280,19 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 }
 .theme-soon { opacity: 0.92; }
 
-/* --- Fitur ------------------------------------------------------------------ */
-.feature-grid {
+/* --- Fitur (daftar vertikal, bukan kartu — sesuai desain) ------------------- */
+.feature-list {
   list-style: none;
   margin: 32px 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
 }
-.feature-card {
-  border: 1px solid var(--brand-pasir);
-  background: var(--brand-putih);
-  padding: 24px 22px;
+.feature-item {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--brand-pasir);
+  font-size: 1rem;
   min-width: 0;
 }
-.feature-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
-.feature-card p { color: var(--brand-abu); font-size: 0.92rem; margin-bottom: 0; }
+.feature-item:first-child { border-top: 1px solid var(--brand-pasir); }
 
 /* --- Harga ------------------------------------------------------------------ */
 .price-grid {
@@ -305,14 +304,30 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 .price-card {
   border: 1px solid var(--brand-pasir);
   background: var(--brand-putih);
+  border-radius: 16px;
   padding: 32px 24px;
   min-width: 0;
   text-align: center;
+  position: relative;
+}
+.price-card--premium { border: 2px solid var(--brand-tinta); }
+.price-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--brand-mawar);
+  background: var(--brand-putih);
+  color: var(--brand-tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  white-space: nowrap;
 }
 .price-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
 .price {
   font-family: var(--brand-font-display);
-  font-size: 2.6rem;
+  font-size: 2rem;
   color: var(--brand-mawar);
   margin: 12px 0 20px;
 }
@@ -332,13 +347,38 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 }
 .price-card .button { width: 100%; margin-top: 16px; }
 .pricing-note { font-size: 0.82rem; color: var(--brand-abu); margin-top: 24px; text-align: center; }
+/* Slot payment UI SAJA — area kosong berlabel, bukan payment UI. */
+.payment-slot {
+  border: 1px dashed var(--brand-pasir);
+  color: var(--brand-abu);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 18px;
+  margin-top: 16px;
+}
 
-/* --- FAQ & penutup ----------------------------------------------------------- */
+/* --- FAQ (accordion) --------------------------------------------------------- */
 .faq { background: var(--brand-putih); border-top: 1px solid var(--brand-pasir); border-bottom: 1px solid var(--brand-pasir); }
+.faq-list { margin-top: 32px; }
+.faq-item { border-bottom: 1px solid var(--brand-pasir); }
+.faq-item:first-child { border-top: 1px solid var(--brand-pasir); }
+.faq-q {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 18px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-a { color: var(--brand-abu); font-size: 1rem; padding: 0 4px 18px; margin: 0; }
+
+/* --- Penutup ----------------------------------------------------------------- */
 .closing { text-align: center; background: var(--brand-tinta); color: var(--brand-kertas); }
 .closing h2 { color: var(--brand-kertas); }
 .closing .copy-missing { background: transparent; border-color: var(--brand-mawar); color: var(--brand-kertas); }
-.closing .button { margin-top: 12px; }
+.closing-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px; }
+.closing-cta .button { width: 100%; max-width: 340px; }
 
 /* --- Footer ----------------------------------------------------------------- */
 footer {
@@ -361,17 +401,17 @@ footer small { display: block; margin-top: 28px; color: var(--brand-pasir); font
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5%; align-items: center; padding: 40px clamp(24px, 5vw, 80px) 80px; }
   .hero-copy { text-align: left; }
   .hero .lead { margin-left: 0; }
-  .hero-cta { flex-direction: row; }
+  .hero-cta { flex-direction: row; align-items: center; justify-content: flex-start; }
   .hero-cta .button { width: auto; }
   .hero-art { min-height: 520px; }
-  .step-grid, .theme-grid, .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-grid, .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .demo-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .demo-art { min-height: 320px; }
 }
 
 @media (min-width: 1024px) {
   .section { padding: 100px clamp(24px, 8vw, 150px); }
-  .step-grid, .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; margin-left: auto; margin-right: auto; }
   .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

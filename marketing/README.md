@@ -16,7 +16,7 @@ npm run preview  # pratinjau hasil build
 
 ## Struktur
 
-- `index.html` — judul, meta, font (Fraunces + Plus Jakarta Sans).
+- `index.html` — judul, meta, font (Playfair Display + Inter).
 - `src/main.jsx` — entry React.
 - `src/App.jsx` — 7 section: hero + demo live + CTA, cara kerja 3 langkah,
   galeri tema, fitur, harga, FAQ, CTA penutup. Plus header + footer.
@@ -30,28 +30,34 @@ harus final atau berlabel SAMPLE yang jelas).
 
 | Slot | Status |
 |---|---|
-| Tagline hero | [MISSING] — dari owner |
-| FAQ (pertanyaan & jawaban) | [MISSING] — dari owner |
-| Channel kontak/pemesanan | [MISSING] — dari owner |
-| Tema per tier (Dasar/Premium) | [MISSING] — dari owner |
-| Token brand | FINAL — "Tinta & Mawar" (DESIGN-brand.md, Natsu): Tinta #232946, Mawar #C2706B, Kertas #FAF7F1, Putih #FFFFFF, Abu Hangat #5C5A66, Pasir #E7E0D5; Playfair Display + Inter. Seni matahari/bukit di hero/demo/galeri adalah SENI TEMA "Senja di Taman" (bukan token brand) |
+| Tagline hero | FINAL — "Harimu, undangannya, dalam satu tautan." (copy-final.md #1) |
+| Sub-hero | FINAL — "Tanpa aplikasi dan tanpa ribet — tamu buka undanganmu langsung dari HP." (#2) |
+| 3 langkah cara kerja | FINAL — copy-final.md #3 |
+| Daftar fitur (6) | FINAL — copy-final.md #4 |
+| FAQ (4) | FINAL — copy-final.md #6 (FAQ ke-5 menyusul setelah tema per tier) |
+| Channel kontak | WhatsApp — DIPUTUSKAN (#7); **nomor spesifik [MISSING]** — tombol chat dipasang nonaktif sebagai slot, jangan isi nomor karangan |
+| CTA penutup | FINAL — "Siap undang dengan cara baru?" + "Lihat Demo Live" (#8) |
+| Footer legal | FINAL — "Dikelola oleh Christoper Febian Wijaya." (#9) |
+| Tema per tier (Dasar/Premium) | [MISSING] — DITUNDA (#5) sampai tema 2 & 3 siap dinilai |
+| Token brand | FINAL — "Tinta & Mawar" (DESIGN-brand.md, Natsu): Tinta #232946, Mawar #C2706B, Kertas #FAF7F1, Putih #FFFFFF, Abu Hangat #5C5A66, Pasir #E7E0D5, Hijau WA #25D366; Playfair Display + Inter. Seni matahari/bukit di hero/demo/galeri adalah SENI TEMA "Senja di Taman" (bukan token brand) |
 | Foto stock tema | [MISSING] — owner menyediakan; saat ini galeri memakai seni CSS (tanpa foto orang, tanpa foto AI) |
 
 Yang sudah final [VERIFIED]: brand UndangKita; harga Dasar Rp149.000 /
 Premium Rp199.000, sekali bayar per acara, aktif 6 bulan, tier berdasarkan
-template; demo live "Senja di Taman" (Aksara & Kirana, SAMPLE); fitur-fitur
-yang memang ada di produk; 3 tema saat peluncuran (1 live, 2 menyusul).
+template; demo live "Senja di Taman" (Aksara & Kirana, SAMPLE); 3 tema saat
+peluncuran (1 live, 2 menyusul); seluruh copy di atas (copy-final.md).
 
 ## Payment
 
-Slot saja. Tidak ada kode payment/billing di sini (Fase 3+, Midtrans).
-Tombol "Pesan" mengarah ke section kontak (#kontak), yang channel-nya masih
-[MISSING].
+Slot saja ("Pembayaran — metode & checkout menyusul" di bawah kartu harga).
+Tidak ada kode payment/billing di sini (Fase 3+, Midtrans). Tombol "Pesan"
+mengarah ke section kontak (#kontak), yang berisi tombol Chat WhatsApp
+(nonaktif — nomor [MISSING]) dan "Lihat Demo Live".
 
 ## Deploy (keputusan, belum dieksekusi)
 
-Output `dist/` adalah file statis. **Belum diputuskan** di mana ia disajikan:
-opsi (a) root `undangankita.ed22.asia` sebagai landing, demo pindah ke
-`/sample` atau subdomain; (b) subdomain/ path terpisah untuk marketing.
-Keputusan routing ada di Kevin/DC. Jangan deploy sebelum copy [MISSING]
-terisi dan routing diputuskan.
+Routing **DIPUTUSKAN** (copy-final.md #10, opsi a): marketing di root
+`undangankita.ed22.asia/`, demo pindah ke `/sample`. Implementasi
+(memindahkan demo + konfigurasi server) adalah tugas saat deploy — **JANGAN
+deploy sekarang**. Halaman ini belum boleh tayang selama masih ada [MISSING]
+(nomor WhatsApp + tema per tier).
