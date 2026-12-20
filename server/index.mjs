@@ -45,11 +45,14 @@ function sameOrigin(req,res,next) {
 app.use('/api',sameOrigin);
 app.get('/api/health', (_req,res) => res.json({ok:true}));
 app.post('/api/auth/login', (req,res) => {
-  const email=safeText(req.body.email,254).toLowerCase(), password=req.body.password;
-  if (!email || typeof password !== 'string' || password.length > 1024) return res.status(400).json({error:'Email and password required'});
-  const tenant=db.prepare('SELECT id,slug,name,owner_email,password_hash FROM tenants WHERE owner_email = ?').get(email);
+  const slug=safeText(req.body.slug,50).toLowerCase(), email=safeText(req.body.email,254).toLowerCase(), password=req.body.password;
+  if (!slug || !email || typeof password !== 'string' || !password || password.length > 1024) return res.status(400).json({error:'Slug, email and password required'});
+  // Resolve the tenant by slug first; the email must belong to that tenant.
+  // There is no lookup by email alone: every query is scoped by tenant id.
+  const tenant=db.prepare('SELECT id,slug,name,owner_email,password_hash FROM tenants WHERE slug = ?').get(slug);
   const [salt,stored]=tenant?.password_hash.split(':') || [];
-  const valid=tenant && salt && stored && equal(scryptSync(password,salt,64).toString('hex'),stored);
+  const emailMatches=!!tenant && equal(tenant.owner_email,email);
+  const valid=emailMatches && salt && stored && equal(scryptSync(password,salt,64).toString('hex'),stored);
   if (!valid) return res.status(401).json({error:'Invalid credentials'});
   const token=randomBytes(32).toString('base64url');
   db.prepare('INSERT INTO sessions (id_hash,tenant_id,expires_at) VALUES (?,?,?)').run(hash(token),tenant.id,Date.now()+7*86400000);

@@ -20,7 +20,7 @@ cd ../server
 npm start
 ```
 
-Buka `http://localhost:3001/sample` untuk demo fiktif berlabel SAMPLE. Database dibuat otomatis di `server/data/app.db`. Kata sandi admin tenant demo dibuat acak dan tidak dicetak maupun disimpan di source. Buat tenant sendiri, lalu masuk melalui `/admin`:
+Buka `http://localhost:3001/sample` untuk demo fiktif berlabel SAMPLE. Database dibuat otomatis di `server/data/app.db`. Kata sandi admin tenant demo dibuat acak dan tidak dicetak maupun disimpan di source. Buat tenant sendiri, lalu masuk melalui `/admin` dengan slug tenant + email pemilik + kata sandi (login tidak bisa hanya dengan email):
 
 ```sh
 cd server
