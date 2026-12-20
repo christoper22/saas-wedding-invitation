@@ -170,8 +170,8 @@ function Features() {
 }
 
 const TIERS = [
-  { name: 'Dasar', price: 'Rp149.000', cta: 'Pesan Dasar', premium: false },
-  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true },
+  { name: 'Dasar', price: 'Rp149.000', cta: 'Pesan Dasar', premium: false, themes: 'Senja di Taman' },
+  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true, themes: 'semua 3 tema (tema 2 & 3 menyusul)' },
 ];
 
 function Pricing() {
@@ -191,8 +191,8 @@ function Pricing() {
               <li>Aktif 6 bulan</li>
               <li>Tier berdasarkan template</li>
             </ul>
-            {/* [MISSING — penetapan tema per tier (item 5 copy-final.md) DITUNDA sampai tema 2 & 3 siap dinilai.] */}
-            <p className="copy-missing" role="note">[MISSING — tema untuk tier {t.name} ditetapkan owner]</p>
+            {/* Tema per tier — copy-final.md #5, diputuskan owner 2026-12-20 17:59 WIB ("terima jadi"). */}
+            <p className="tier-themes">Tema: {t.themes}</p>
             <a className="button primary" href="#kontak">{t.cta}</a>
           </article>
         ))}
@@ -208,6 +208,7 @@ const FAQS = [
   { q: 'Apakah tamu perlu menginstal aplikasi?', a: 'Tidak. Tamu membuka undangan langsung dari HP lewat tautan, tanpa aplikasi.' },
   { q: 'Bagaimana cara membagikan undangan?', a: 'Setelah undangan jadi, kamu mendapat tautan yang bisa dibagikan ke tamu lewat chat.' },
   { q: 'Bagaimana cara membayar?', a: 'Sekali bayar per acara. Harga Dasar Rp149.000, Premium Rp199.000.' },
+  { q: 'Apa bedanya paket Dasar dan Premium?', a: 'Paket Dasar (Rp149.000) memakai tema Senja di Taman. Paket Premium (Rp199.000) bisa memilih dari semua 3 tema yang tersedia.' },
 ];
 
 function Faq() {
