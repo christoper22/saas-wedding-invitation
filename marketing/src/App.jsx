@@ -145,14 +145,16 @@ function Themes() {
 }
 
 // Daftar fitur final (copy-final.md item 4) — hanya judul, tanpa kalimat
-// tambahan yang dikarang.
+// tambahan yang dikarang. "Musik" dilabeli "segera hadir" (koreksi QC Erika
+// 18:39 WIB, diputuskan Christoper): produk belum punya musik sama sekali,
+// jadi tidak boleh tercantum seolah sudah termasuk saat membeli.
 const FEATURES = [
   'Undangan online yang dibuka dari HP',
   'Tautan per tamu',
   'RSVP & ucapan',
   'Amplop digital',
   'Galeri foto',
-  'Musik',
+  'Musik — segera hadir',
 ];
 
 function Features() {

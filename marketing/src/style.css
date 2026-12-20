@@ -384,6 +384,10 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 /* --- Penutup ----------------------------------------------------------------- */
 .closing { text-align: center; background: var(--brand-tinta); color: var(--brand-kertas); }
 .closing h2 { color: var(--brand-kertas); }
+/* Eyebrow di panel gelap: Kertas (kontras ~12:1 di atas Tinta). Tanpa ini,
+   kicker "07 / MULAI" memakai warna Tinta di atas latar Tinta — tak terlihat
+   (temuan QC Erika, Minor 1). */
+.closing .section-kicker { color: var(--brand-kertas); }
 .closing .copy-missing { background: transparent; border-color: var(--brand-mawar); color: var(--brand-kertas); }
 .closing-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px; }
 .closing-cta .button { width: 100%; max-width: 340px; }
