@@ -1,0 +1,7 @@
+{
+  "name": "wedding-saas-server",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "node --watch index.mjs", "start": "node index.mjs", "create-tenant": "node scripts/create-tenant.mjs"},
+  "dependencies": {"express": "^4.21.2", "better-sqlite3": "^11.8.1"}
+}
