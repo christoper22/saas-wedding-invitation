@@ -234,9 +234,8 @@ function Closing() {
       <h2>Siap undang dengan cara baru?</h2>
       <div className="closing-cta">
         <a className="button button-light" href={DEMO_URL} target="_blank" rel="noopener noreferrer">Lihat Demo Live <span aria-hidden="true">↗</span></a>
-        {/* Tombol WhatsApp dipasang sebagai slot — nomor [MISSING], tombol nonaktif sampai nomor dikonfirmasi Christoper. Jangan isi nomor karangan. */}
-        <button className="button button-whatsapp" type="button" disabled aria-disabled="true">Chat WhatsApp</button>
-        <p className="copy-missing" role="note">[MISSING — nomor WhatsApp Christoper]</p>
+        {/* Nomor WhatsApp Christoper (copy-final.md #7, diberikan 2026-12-20 17:43 WIB). */}
+        <a className="button button-whatsapp" href="https://wa.me/6287886185289" target="_blank" rel="noopener noreferrer">Chat WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   );
