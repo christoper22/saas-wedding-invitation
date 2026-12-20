@@ -1,0 +1,383 @@
+/* ==========================================================================
+   UndangKita — marketing landing page (Fase 2, MWF-20261220-001)
+   Mobile-first. Base = 390px satu kolom; 700px dan 1024px melebarkan layout.
+   Satu file CSS (mengikuti konvensi client/src/style.css repo ini).
+   ========================================================================== */
+
+/* --- Lapisan token brand — "Tinta & Mawar" (FINAL) -------------------------
+   Kontrak: DESIGN-brand.md (Natsu, 2026-12-20, Fase 2). Token brand BERDIRI
+   SENDIRI — tidak meminjam token tema "Senja di Taman" (Deep Green,
+   Terracotta, sage, amber/peach, Fraunces, Plus Jakarta Sans).
+   Mawar HANYA untuk teks besar/grafis (kontras ±3,5:1 di atas putih) —
+   TIDAK untuk body/teks kecil. Tombol primer memakai Tinta.
+   --brand-tinta-hover adalah turunan hover dari Tinta (bukan token baru). */
+:root {
+  --brand-tinta: #232946;        /* primer: heading, tombol primer, footer, panel penutup; teks utama */
+  --brand-tinta-hover: #1B2038;  /* turunan hover dari Tinta */
+  --brand-mawar: #C2706B;        /* sekunder: aksen momen penting saja — teks besar/grafis */
+  --brand-kertas: #FAF7F1;       /* latar halaman */
+  --brand-putih: #FFFFFF;        /* kartu */
+  --brand-abu: #5C5A66;          /* teks sekunder */
+  --brand-pasir: #E7E0D5;        /* garis/pembatas */
+  --brand-font-display: 'Playfair Display', Georgia, serif;
+  --brand-font-body: Inter, sans-serif;
+}
+
+/* --- Base ----------------------------------------------------------------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--brand-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--brand-tinta);
+  background: var(--brand-kertas);
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--brand-font-display); font-weight: 400; }
+h2 { font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+h2 i { color: var(--brand-mawar); font-weight: 400; }
+:focus-visible { outline: 3px solid var(--brand-mawar); outline-offset: 3px; }
+
+/* Penanda [MISSING] — kotak draft yang jelas BUKAN copy final. Wajib diganti
+   dengan copy final sebelum halaman ini tayang (AGENTS.md §3). */
+.copy-missing {
+  display: inline-block;
+  border: 1px dashed var(--brand-mawar);
+  background: var(--brand-putih);
+  color: var(--brand-tinta);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.marketing-page { overflow-x: hidden; }
+
+/* --- Tombol ---------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 22px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.button.primary { background: var(--brand-tinta); color: #fff; }
+.button.primary:hover { background: var(--brand-tinta-hover); }
+.button.secondary {
+  background: transparent;
+  color: var(--brand-tinta);
+  border: 1px solid var(--brand-tinta);
+}
+.button-small { padding: 10px 16px; min-height: 48px; }
+.text-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--brand-mawar);
+  color: var(--brand-tinta);
+  padding-bottom: 6px;
+  font-weight: 700;
+}
+.text-link span { margin-left: 8px; }
+
+/* --- Header ---------------------------------------------------------------- */
+.topbar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--brand-pasir);
+  background: var(--brand-kertas);
+}
+.brand {
+  font-family: var(--brand-font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.05em;
+  color: var(--brand-tinta);
+  white-space: nowrap;
+}
+.brand span { color: var(--brand-tinta); margin-left: 2px; }
+.topnav { display: none; }
+
+/* --- Section umum ---------------------------------------------------------- */
+.section { padding: 64px 20px; }
+.section-kicker {
+  display: block;
+  color: var(--brand-tinta);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+.lead { color: var(--brand-abu); line-height: 1.85; max-width: 640px; }
+
+/* --- Hero ------------------------------------------------------------------ */
+.hero { padding: 24px 20px 64px; }
+.hero-copy { text-align: center; padding: 32px 0; }
+.eyebrow {
+  color: var(--brand-tinta);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(3.4rem, 15vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 16px 0 8px;
+  overflow-wrap: anywhere;
+}
+.hero .lead { margin: 16px auto 0; }
+.hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.hero-cta .button { width: 100%; }
+.hero-note { font-size: 0.8rem; color: var(--brand-abu); margin-top: 20px; }
+/* Seni hero adalah SENI TEMA "Senja di Taman" (matahari & bukit) — ia
+   menggambarkan tema yang dipratinjau, bukan brand. Token tema di sini
+   disengaja; chrome brand di sekitarnya memakai Tinta & Mawar. */
+.hero-art {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F2D7BD 0%, #EEBC91 46%, #CE8A65 100%);
+  border-radius: 180px 180px 8px 8px;
+}
+.sun {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #F8E3B1;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 60px #F9DBAD;
+}
+.hill { position: absolute; width: 140%; height: 55%; left: -20%; border-radius: 50% 50% 0 0; }
+.hill-back { background: #7E8A63; bottom: -24%; transform: rotate(-12deg); }
+.hill-front { background: #345342; bottom: -34%; left: 8%; transform: rotate(13deg); }
+.art-stamp {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+}
+
+/* --- Demo ------------------------------------------------------------------ */
+.demo { background: var(--brand-putih); border-top: 1px solid var(--brand-pasir); border-bottom: 1px solid var(--brand-pasir); }
+.demo-card {
+  margin-top: 32px;
+  background: var(--brand-putih);
+  border: 1px solid var(--brand-pasir);
+}
+/* Seni demo adalah SENI TEMA (lihat catatan di .hero-art). */
+.demo-art {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F2D7BD 0%, #EEBC91 46%, #CE8A65 100%);
+}
+.demo-art .sun { width: 110px; height: 110px; }
+.demo-body { padding: 28px 22px; }
+.demo-theme {
+  color: var(--brand-tinta);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.demo-body h3 { font-size: 1.9rem; margin-bottom: 8px; }
+.demo-body p { color: var(--brand-abu); font-size: 0.92rem; }
+.demo-body .button { margin-top: 12px; }
+
+/* --- Cara kerja ------------------------------------------------------------- */
+.step-grid {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.step-card {
+  border: 1px solid var(--brand-pasir);
+  background: var(--brand-putih);
+  padding: 28px 22px;
+  min-width: 0;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--brand-pasir);
+  color: var(--brand-tinta);
+  font-family: var(--brand-font-display);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+.step-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.step-card p { color: var(--brand-abu); font-size: 0.92rem; margin-bottom: 0; }
+
+/* --- Tema ------------------------------------------------------------------- */
+.themes { background: var(--brand-putih); border-top: 1px solid var(--brand-pasir); border-bottom: 1px solid var(--brand-pasir); }
+.theme-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.theme-card {
+  background: var(--brand-putih);
+  border: 1px solid var(--brand-pasir);
+  min-width: 0;
+  overflow: hidden;
+}
+.theme-art { position: relative; min-height: 220px; overflow: hidden; }
+.theme-art .sun { width: 100px; height: 100px; }
+/* .art-sunrise adalah SENI TEMA (lihat catatan di .hero-art). */
+.art-sunrise { background: radial-gradient(circle at 55% 42%, #FFE7AC 0 16%, transparent 17%), linear-gradient(160deg, #E6A982 0 50%, #8C9F7C 50% 72%, #395843 72%); }
+.theme-art-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-kertas);
+  border-bottom: 1px solid var(--brand-pasir);
+}
+.theme-art-empty span { color: var(--brand-abu); font-size: 0.85rem; letter-spacing: 0.12em; }
+.theme-body { padding: 24px 22px; }
+.theme-body h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.theme-body p { color: var(--brand-abu); font-size: 0.92rem; }
+.theme-badge {
+  display: inline-block;
+  background: var(--brand-pasir);
+  color: var(--brand-tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+.theme-soon { opacity: 0.92; }
+
+/* --- Fitur ------------------------------------------------------------------ */
+.feature-grid {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.feature-card {
+  border: 1px solid var(--brand-pasir);
+  background: var(--brand-putih);
+  padding: 24px 22px;
+  min-width: 0;
+}
+.feature-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.feature-card p { color: var(--brand-abu); font-size: 0.92rem; margin-bottom: 0; }
+
+/* --- Harga ------------------------------------------------------------------ */
+.price-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.price-card {
+  border: 1px solid var(--brand-pasir);
+  background: var(--brand-putih);
+  padding: 32px 24px;
+  min-width: 0;
+  text-align: center;
+}
+.price-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.price {
+  font-family: var(--brand-font-display);
+  font-size: 2.6rem;
+  color: var(--brand-mawar);
+  margin: 12px 0 20px;
+}
+.price-card ul { list-style: none; margin: 0 0 8px; padding: 0; text-align: left; }
+.price-card ul li {
+  padding: 10px 0 10px 28px;
+  border-top: 1px solid var(--brand-pasir);
+  font-size: 0.92rem;
+  position: relative;
+}
+.price-card ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 4px;
+  color: var(--brand-mawar);
+  font-weight: 700;
+}
+.price-card .button { width: 100%; margin-top: 16px; }
+.pricing-note { font-size: 0.82rem; color: var(--brand-abu); margin-top: 24px; text-align: center; }
+
+/* --- FAQ & penutup ----------------------------------------------------------- */
+.faq { background: var(--brand-putih); border-top: 1px solid var(--brand-pasir); border-bottom: 1px solid var(--brand-pasir); }
+.closing { text-align: center; background: var(--brand-tinta); color: var(--brand-kertas); }
+.closing h2 { color: var(--brand-kertas); }
+.closing .copy-missing { background: transparent; border-color: var(--brand-mawar); color: var(--brand-kertas); }
+.closing .button { margin-top: 12px; }
+
+/* --- Footer ----------------------------------------------------------------- */
+footer {
+  text-align: center;
+  background: var(--brand-tinta);
+  color: var(--brand-kertas);
+  padding: 56px 20px;
+}
+footer .brand span { color: var(--brand-kertas); }
+footer p { color: var(--brand-kertas); font-size: 0.92rem; }
+.footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0; }
+.footer-nav a { color: var(--brand-kertas); font-size: 0.85rem; font-weight: 700; }
+footer small { display: block; margin-top: 28px; color: var(--brand-pasir); font-size: 0.75rem; }
+
+/* --- Tablet & desktop -------------------------------------------------------- */
+@media (min-width: 700px) {
+  .topnav { display: flex; gap: 24px; }
+  .topnav a { font-size: 0.85rem; font-weight: 700; }
+  .section { padding: 80px clamp(24px, 6vw, 80px); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5%; align-items: center; padding: 40px clamp(24px, 5vw, 80px) 80px; }
+  .hero-copy { text-align: left; }
+  .hero .lead { margin-left: 0; }
+  .hero-cta { flex-direction: row; }
+  .hero-cta .button { width: auto; }
+  .hero-art { min-height: 520px; }
+  .step-grid, .theme-grid, .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .demo-art { min-height: 320px; }
+}
+
+@media (min-width: 1024px) {
+  .section { padding: 100px clamp(24px, 8vw, 150px); }
+  .step-grid, .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; margin-left: auto; margin-right: auto; }
+  .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* --- Reduced motion ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
