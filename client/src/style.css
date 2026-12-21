@@ -8,4 +8,58 @@
 .button,.radio-row button,.admin header button,.admin-gallery button,.generated-link button,.admin nav a,.text-link{min-height:48px}
 input,select{min-height:48px}
 @media(max-width:520px){.hero h1{font-size:clamp(3.2rem,14vw,4.7rem);overflow-wrap:anywhere}.topbar{gap:12px}.topbar>span:last-child{text-align:right}.admin header{flex-wrap:wrap}.admin-gallery{grid-template-columns:1fr}.generated-link{flex-wrap:wrap}.generated-link input{min-width:0}.countdown{gap:7px}.countdown div{min-width:42px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html.js-reveal .section{opacity:1!important;transform:none!important}.hero-art .sun,.hero-art .hill-back,.hero-art .hill-front,.gallery.is-visible .gallery-card,.details.is-visible .event-card{animation:none!important}}
+
+/* ---------- 3D motion — tema 1 "Senja di Taman" (Fase 2, MWF-20261220-001) ----------
+   Gerakan berkelanjutan (CSS keyframes saja) agar jalan di HP (sentuh),
+   bukan hover. Lembut dan hangat — sesuai tema senja; tanpa gerakan meriah.
+   Semua dimatikan di prefers-reduced-motion (lihat blok di bawah). */
+
+/* Matahari: mengambang lembut + cahaya berdenyut. transform di keyframes
+   WAJIB menyertakan translateX(-50%) karena .sun dipusatkan dengan itu. */
+@keyframes sun-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); box-shadow: 0 0 70px #f9dbad; }
+  50% { transform: translateX(-50%) translateY(-10px); box-shadow: 0 0 95px #f9dbad; }
+}
+.hero-art .sun { animation: sun-float 6s ease-in-out infinite; }
+
+/* Bukit: hanyut sangat pelan, berlawanan arah. transform di keyframes WAJIB
+   menyertakan rotate aslinya (.hill-back -12deg, .hill-front 13deg). */
+@keyframes hill-drift-back {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-6px); }
+}
+@keyframes hill-drift-front {
+  0%, 100% { transform: rotate(13deg) translateY(0); }
+  50% { transform: rotate(13deg) translateY(6px); }
+}
+.hero-art .hill-back { animation: hill-drift-back 12s ease-in-out infinite; }
+.hero-art .hill-front { animation: hill-drift-front 12s ease-in-out infinite; }
+
+/* Reveal section: fade-up saat masuk viewport (class .is-visible ditambah
+   IntersectionObserver di main.jsx). Konten terlihat tanpa JS (tanpa
+   .js-reveal, section tidak disembunyikan) dan dengan reduced motion. */
+html.js-reveal .section { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+html.js-reveal .section.is-visible { opacity: 1; transform: none; }
+
+/* Kartu galeri: miring masuk 3D dengan stagger saat section galeri terlihat.
+   Animasi one-shot (fill backwards): selama jeda stagger, state `from`
+   menahan kartu tersembunyi; setelah selesai kartu kembali ke style dasar. */
+@keyframes card-enter-3d {
+  from { opacity: 0; transform: translateY(36px) scale(.95) rotateX(8deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+.gallery-grid { perspective: 1000px; }
+.gallery.is-visible .gallery-card { animation: card-enter-3d .7s cubic-bezier(.16,1,.3,1) backwards; }
+.gallery.is-visible .gallery-card:nth-child(1) { animation-delay: .05s; }
+.gallery.is-visible .gallery-card:nth-child(2) { animation-delay: .15s; }
+.gallery.is-visible .gallery-card:nth-child(3) { animation-delay: .25s; }
+.gallery.is-visible .gallery-card:nth-child(4) { animation-delay: .35s; }
+.gallery.is-visible .gallery-card:nth-child(5) { animation-delay: .45s; }
+.gallery.is-visible .gallery-card:nth-child(6) { animation-delay: .55s; }
+
+/* Kartu acara: masuk 3D dengan stagger saat section detail terlihat. */
+.event-grid { perspective: 1000px; }
+.details.is-visible .event-card { animation: card-enter-3d .7s cubic-bezier(.16,1,.3,1) backwards; }
+.details.is-visible .event-card:nth-child(1) { animation-delay: .05s; }
+.details.is-visible .event-card:nth-child(2) { animation-delay: .18s; }

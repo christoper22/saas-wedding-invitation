@@ -22,6 +22,17 @@ function PublicPage({slug}) {
   let guestName='';
   try { guestName=JSON.parse(atob((guestToken||'').split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).name || ''; } catch {}
   useEffect(()=>{api(`/public/${encodeURIComponent(slug)}`).then(setData).catch(e=>setError(e.message))},[slug]);
+  // Scroll-reveal + card cascade (3D, Fase 2): tandai section yang masuk
+  // viewport dengan .is-visible. html.js-reveal membuat section tersembunyi
+  // HANYA bila JS jalan — tanpa JS atau dengan reduced motion, konten tetap
+  // terlihat (lihat style.css).
+  useEffect(()=>{
+    if (!data) return;
+    document.documentElement.classList.add('js-reveal');
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target)}})},{threshold:.12});
+    document.querySelectorAll('.public-page .section').forEach(el=>io.observe(el));
+    return ()=>io.disconnect();
+  },[data]);
   const submit=async e=>{e.preventDefault();setStatus('');try{await api(`/public/${encodeURIComponent(slug)}/rsvp`,{method:'POST',body:JSON.stringify({guest_token:guestToken,attending,message})});setStatus('Terima kasih! RSVP Anda telah tersimpan.')}catch(err){setStatus(err.message)}};
   if (error) return <div className="center-state"><h1>Undangan tidak ditemukan</h1><p>{error}</p></div>;
   if (!data) return <div className="center-state">Memuat undangan…</div>;

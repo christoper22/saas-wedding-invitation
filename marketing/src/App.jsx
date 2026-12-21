@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 // Landing page marketing UndangKita — Fase 2 (MWF-20261220-001).
 // Situs statis: tidak ada API, tidak ada state server, tidak ada payment.
@@ -263,6 +263,21 @@ function Footer() {
 }
 
 export default function App() {
+  // Scroll-reveal + card cascade (3D, Fase 2): tandai section yang masuk
+  // viewport dengan .is-visible. html.js-reveal membuat section tersembunyi
+  // HANYA bila JS jalan — tanpa JS atau dengan reduced motion, konten tetap
+  // terlihat (lihat style.css).
+  useEffect(() => {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.marketing-page .section').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="marketing-page">
       <Header />

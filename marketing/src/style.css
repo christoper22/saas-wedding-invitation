@@ -433,3 +433,59 @@ footer small { display: block; margin-top: 28px; color: var(--brand-pasir); font
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* --- 3D motion — landing (Fase 2, MWF-20261220-001) -------------------------
+   Gerakan berkelanjutan (CSS keyframes saja) agar jalan di HP (sentuh),
+   bukan hover. Lembut — sesuai brand Tinta & Mawar; seni matahari/bukit
+   adalah SENI TEMA "Senja di Taman", gerakannya mengikuti tema itu.
+   Semua dimatikan di prefers-reduced-motion (lihat blok di bawah). */
+
+/* Matahari: mengambang lembut + cahaya berdenyut. transform di keyframes
+   WAJIB menyertakan translateX(-50%) karena .sun dipusatkan dengan itu. */
+@keyframes sun-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); box-shadow: 0 0 60px #F9DBAD; }
+  50% { transform: translateX(-50%) translateY(-8px); box-shadow: 0 0 85px #F9DBAD; }
+}
+.hero-art .sun, .demo-art .sun, .theme-art .sun { animation: sun-float 6s ease-in-out infinite; }
+
+/* Bukit: hanyut sangat pelan, berlawanan arah. transform di keyframes WAJIB
+   menyertakan rotate aslinya (.hill-back -12deg, .hill-front 13deg). */
+@keyframes hill-drift-back {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-5px); }
+}
+@keyframes hill-drift-front {
+  0%, 100% { transform: rotate(13deg) translateY(0); }
+  50% { transform: rotate(13deg) translateY(5px); }
+}
+.hero-art .hill-back, .demo-art .hill-back { animation: hill-drift-back 12s ease-in-out infinite; }
+.hero-art .hill-front, .demo-art .hill-front { animation: hill-drift-front 12s ease-in-out infinite; }
+
+/* Reveal section: fade-up saat masuk viewport (class .is-visible ditambah
+   IntersectionObserver di App.jsx). Konten terlihat tanpa JS (tanpa
+   .js-reveal, section tidak disembunyikan) dan dengan reduced motion. */
+html.js-reveal .section { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+html.js-reveal .section.is-visible { opacity: 1; transform: none; }
+
+/* Kartu: miring masuk 3D dengan stagger saat section-nya terlihat.
+   Animasi one-shot (fill backwards): selama jeda stagger, state `from`
+   menahan kartu tersembunyi; setelah selesai kartu kembali ke style dasar. */
+@keyframes card-enter-3d {
+  from { opacity: 0; transform: translateY(36px) scale(.95) rotateX(8deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+.step-grid, .theme-grid, .price-grid { perspective: 1000px; }
+.section.is-visible .step-card, .section.is-visible .theme-card, .section.is-visible .price-card { animation: card-enter-3d .7s cubic-bezier(.16,1,.3,1) backwards; }
+.section.is-visible .step-card:nth-child(1), .section.is-visible .theme-card:nth-child(1), .section.is-visible .price-card:nth-child(1) { animation-delay: .05s; }
+.section.is-visible .step-card:nth-child(2), .section.is-visible .theme-card:nth-child(2), .section.is-visible .price-card:nth-child(2) { animation-delay: .18s; }
+.section.is-visible .step-card:nth-child(3), .section.is-visible .theme-card:nth-child(3) { animation-delay: .31s; }
+
+/* Reduced motion — pastikan konten 3D di atas tidak pernah tersembunyi:
+   section reveal langsung terlihat, animasi matahari/bukit/kartu mati. */
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .section { opacity: 1 !important; transform: none !important; }
+  .hero-art .sun, .demo-art .sun, .theme-art .sun,
+  .hero-art .hill-back, .demo-art .hill-back,
+  .hero-art .hill-front, .demo-art .hill-front,
+  .section.is-visible .step-card, .section.is-visible .theme-card, .section.is-visible .price-card { animation: none !important; }
+}
