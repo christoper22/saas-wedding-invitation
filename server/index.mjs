@@ -121,6 +121,14 @@ app.delete('/api/admin/gallery/:id',auth,(req,res) => {
   res.json({ok:true});
 });
 const dist=resolve(dirname(fileURLToPath(import.meta.url)),'../client/dist');
+// Marketing landing page (Fase 2, MWF-20261220-001) — served at the exact
+// root (/). The demo invitation (client/) moves to /sample and other tenant
+// slugs. Mounted FIRST so GET / serves marketing/index.html; client assets
+// are found via the client mount below (hashed filenames never collide).
+const marketingDist=resolve(dirname(fileURLToPath(import.meta.url)),'../marketing/dist');
+if (existsSync(marketingDist)) {
+  app.use(express.static(marketingDist));
+}
 if (existsSync(dist)) {
   app.use(express.static(dist));
   app.get('*',(_req,res)=>res.sendFile(resolve(dist,'index.html')));
