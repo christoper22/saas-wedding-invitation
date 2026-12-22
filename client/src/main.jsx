@@ -15,7 +15,7 @@ const fmtDate = date => new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'num
 // ?theme= (client-side saja, tanpa ubah database). Tema yang belum dibangun
 // jatuh kembali ke 'senja'.
 const THEMES = ['senja', 'khusyuk', 'ruang-putih'];
-const BUILT_THEMES = ['senja', 'khusyuk'];
+const BUILT_THEMES = ['senja', 'khusyuk', 'ruang-putih'];
 const resolveTheme = (settings) => {
   const param = new URLSearchParams(location.search).get('theme');
   if (BUILT_THEMES.includes(param)) return param;
@@ -90,6 +90,25 @@ function KhusyukLayout({slug, i, s, gallery, rsvp}) {
     <SiteFooter theme="khusyuk" coupleA={i.couple_a} coupleB={i.couple_b} slug={slug} />
   </main>;
 }
+// Tema 3 "Ruang Putih" (modern minimal) — lihat DESIGN-tema-3.md.
+// Varian struktural: cover satu kalimat besar + foto kecil di samping,
+// info cepat 3 baris, nama pasangan saja, jadwal + peta satu baris,
+// galeri strip horizontal (swipe), RSVP tersingkat, amplop, penutup
+// satu baris. Tanpa countdown besar, tanpa ornamen.
+function RuangPutihLayout({slug, i, s, gallery, rsvp}) {
+  return <main className="public-page theme-ruang-putih">
+    {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
+    <Topbar theme="ruang-putih" />
+    <section className="hero rp-hero"><div className="rp-hero-copy"><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div><div className="rp-hero-art" aria-hidden="true"><div className="rp-art" /></div></section>
+    <section className="section quick-info"><div className="quick-line"><span>Tanggal</span><strong>{fmtDate(i.event_date)}</strong></div><div className="quick-line"><span>Waktu</span><strong>{s.akad_time || '09.00'} &amp; {s.resepsi_time || '11.00–14.00'} WIB</strong></div><div className="quick-line"><span>Tempat</span><strong>{i.venue}</strong></div></section>
+    <section className="section couple-names"><h2>{i.couple_a} <i>&</i> {i.couple_b}</h2></section>
+    <section className="section schedule" id="jadwal"><div className="schedule-line"><div className="schedule-item"><h3>Akad Nikah</h3><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong></div><div className="schedule-item"><h3>Resepsi</h3><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong></div>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}</div></section>
+    <section className="section gallery"><div className="gallery-strip">{gallery.map((item,index)=><div className={`gallery-card art-${item.css_art}`} key={item.id}><span className="gallery-index">0{index+1}</span><div className="gallery-label">{item.title}<small>{slug==='sample'?'SAMPLE · ':''}CSS ART</small></div></div>)}</div></section>
+    <RsvpSection slug={slug} kicker="RSVP" {...rsvp} />
+    <EnvelopeSection slug={slug} settings={s} kicker="AMPLOP" />
+    <SiteFooter theme="ruang-putih" coupleA={i.couple_a} coupleB={i.couple_b} slug={slug} />
+  </main>;
+}
 function PublicPage({slug}) {
   const [data,setData]=useState(null),[error,setError]=useState(''),[attending,setAttending]=useState(null),[message,setMessage]=useState(''),[status,setStatus]=useState('');
   const guestToken=new URLSearchParams(location.search).get('guest');
@@ -114,6 +133,7 @@ function PublicPage({slug}) {
   const theme=resolveTheme(s);
   const rsvp={guestName,guestToken,attending,setAttending,message,setMessage,onSubmit:submit,status};
   if (theme==='khusyuk') return <KhusyukLayout slug={slug} i={i} s={s} gallery={gallery} rsvp={rsvp} />;
+  if (theme==='ruang-putih') return <RuangPutihLayout slug={slug} i={i} s={s} gallery={gallery} rsvp={rsvp} />;
   return <SenjaLayout slug={slug} i={i} s={s} gallery={gallery} rsvp={rsvp} />;
 }
 const empty={title:'',couple_a:'',couple_b:'',event_date:'',venue:'',settings:{intro:'',address:'',map_url:'',akad_time:'09.00',resepsi_time:'11.00–14.00',bank_accounts:[],theme:'senja'}};

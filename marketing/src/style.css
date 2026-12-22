@@ -267,6 +267,16 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
     linear-gradient(90deg, transparent calc(50% - .5px), rgba(166,138,75,.55) calc(50% - .5px), rgba(166,138,75,.55) calc(50% + .5px), transparent calc(50% + .5px));
   background-repeat: no-repeat;
 }
+/* .art-ruang-putih adalah SENI TEMA "Ruang Putih": satu garis tipis +
+   satu titik aksen terracotta di atas putih — cerminan signature tema
+   (satu tombol berwarna, ruang sebagai pemisah). Bukan foto. */
+.art-ruang-putih {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 50% 55%, #A34E2E 0 6px, transparent 7px),
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(163,78,46,.6) calc(50% - .5px), rgba(163,78,46,.6) calc(50% + .5px), transparent calc(50% + .5px));
+  background-repeat: no-repeat;
+}
 .theme-art-empty {
   display: flex;
   align-items: center;

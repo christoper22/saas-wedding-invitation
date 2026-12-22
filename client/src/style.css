@@ -151,3 +151,113 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   .theme-khusyuk .gallery-vertical .gallery-card { height: 300px; }
   .theme-khusyuk .schedule-card { padding: 36px 18px; }
 }
+
+/* ---------- Tema 3 "Ruang Putih" (modern minimal) — lihat DESIGN-tema-3.md ----------
+   Varian struktural, bukan ganti warna Senja. Palet: white #FFFFFF,
+   ink #1A1A1A, grey #F4F4F2, SATU aksen #A34E2E (satu tombol berwarna
+   saja). Tanpa bayangan kartu; ruang sebagai satu-satunya pemisah.
+   Gerak restrained — BUKAN hanya simple fade: ada translate + tilt 3D.
+   CSS keyframes saja (jalan di HP/sentuh). Semua dimatikan di
+   prefers-reduced-motion oleh blok generic di atas. */
+.theme-ruang-putih { background: #fff; color: #1a1a1a; }
+.theme-ruang-putih .section { padding: 90px clamp(24px,8vw,150px); }
+.theme-ruang-putih .section-kicker { color: #999; letter-spacing: .2em; }
+.theme-ruang-putih h2 i { color: #a34e2e; }
+.theme-ruang-putih .brand { color: #1a1a1a; }
+.theme-ruang-putih .topbar { border-bottom-color: #eee; }
+.theme-ruang-putih .topbar > span:last-child { color: #999; }
+.theme-ruang-putih .button.primary { background: #a34e2e; }
+.theme-ruang-putih .button.primary:hover { background: #8a3f24; }
+.theme-ruang-putih :focus-visible { outline-color: #a34e2e; }
+.theme-ruang-putih .sample-banner { background: #1a1a1a; color: #fff; }
+/* Hero Ruang Putih: satu kalimat besar di kiri, satu foto kecil di kanan
+   (bukan full-bleed), satu tombol. Tanpa countdown besar, tanpa ornamen. */
+.theme-ruang-putih .hero { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; min-height: 0; padding: 80px clamp(24px,5vw,80px); }
+.theme-ruang-putih .rp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 0; }
+.theme-ruang-putih .hero h1 { font-size: clamp(3rem,6vw,5.4rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; }
+.theme-ruang-putih .hero h1 em { display: inline; font-size: .72em; color: #a34e2e; }
+.theme-ruang-putih .hero-date { font-size: 1.25rem; color: #555; margin-bottom: 28px; }
+.theme-ruang-putih .rp-hero-art { display: flex; justify-content: center; }
+.theme-ruang-putih .rp-art { width: 280px; height: 360px; background: #f4f4f2; border: 1px solid #e8e8e6; position: relative; }
+.theme-ruang-putih .rp-art::before { content: ''; position: absolute; left: 50%; top: 24px; bottom: 24px; width: 1px; background: #a34e2e; opacity: .6; }
+.theme-ruang-putih .rp-art::after { content: ''; position: absolute; left: 50%; top: 44%; width: 10px; height: 10px; border-radius: 50%; background: #a34e2e; transform: translateX(-50%); }
+/* Info cepat: 3 baris (label + nilai), pemisah hanya ruang — tanpa border. */
+.theme-ruang-putih .quick-info { display: flex; flex-direction: column; gap: 28px; max-width: 720px; }
+.theme-ruang-putih .quick-line { display: flex; flex-direction: column; gap: 4px; }
+.theme-ruang-putih .quick-line span { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #999; }
+.theme-ruang-putih .quick-line strong { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 1.5rem; color: #1a1a1a; }
+/* Nama pasangan saja: tengah, tanpa kartu, tanpa foto. */
+.theme-ruang-putih .couple-names { text-align: center; }
+.theme-ruang-putih .couple-names h2 { margin: 0; }
+/* Jadwal + peta satu baris: Akad | Resepsi | Buka Peta, sejajar. */
+.theme-ruang-putih .schedule-line { display: flex; align-items: flex-end; gap: 48px; max-width: 960px; margin: 0 auto; }
+.theme-ruang-putih .schedule-item h3 { font-size: 1.8rem; margin: 0 0 6px; }
+.theme-ruang-putih .schedule-item p { color: #777; margin: 0 0 4px; font-size: .9rem; }
+.theme-ruang-putih .schedule-item strong { color: #1a1a1a; font-size: 1.05rem; }
+.theme-ruang-putih .schedule .text-link { color: #a34e2e; border-bottom-color: #a34e2e; margin: 0 0 2px auto; padding-bottom: 6px; white-space: nowrap; }
+.theme-ruang-putih .schedule .text-link span { margin-left: 12px; }
+/* Galeri Ruang Putih: strip horizontal yang bisa di-swipe (scroll-snap).
+   Kartu diredam (saturasi turun) agar selaras dengan palet minimal. */
+.theme-ruang-putih .gallery-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; perspective: 1000px; }
+.theme-ruang-putih .gallery-strip .gallery-card { flex: 0 0 280px; height: 340px; scroll-snap-align: start; filter: saturate(.75); }
+.theme-ruang-putih .gallery-strip::-webkit-scrollbar { height: 4px; }
+.theme-ruang-putih .gallery-strip::-webkit-scrollbar-thumb { background: #ddd; }
+/* RSVP & amplop Ruang Putih: tanpa bayangan, border tipis, ringkas. */
+.theme-ruang-putih .rsvp { background: transparent; }
+.theme-ruang-putih .rsvp-layout { gap: 8%; }
+.theme-ruang-putih .rsvp form { background: #fff; box-shadow: none; border: 1px solid #e4e4e2; padding: 32px; }
+.theme-ruang-putih .rsvp input, .theme-ruang-putih .rsvp textarea { border-color: #ddd; outline-color: #a34e2e; background: #fff; }
+.theme-ruang-putih .radio-row button { border-color: #ddd; background: #fff; }
+.theme-ruang-putih .radio-row button.selected { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.theme-ruang-putih .bank-card { background: #fff; border: 1px solid #e4e4e2; box-shadow: none; }
+.theme-ruang-putih .bank-card span { color: #a34e2e; }
+.theme-ruang-putih .envelope > p { color: #666; }
+/* Penutup Ruang Putih: satu baris, putih/tinta, tanpa latar gelap. */
+.theme-ruang-putih footer { background: #fff; color: #1a1a1a; border-top: 1px solid #eee; }
+.theme-ruang-putih footer .brand { color: #1a1a1a; }
+.theme-ruang-putih footer .brand span { color: #1a1a1a; }
+.theme-ruang-putih footer h2 { color: #1a1a1a; }
+.theme-ruang-putih footer i { color: #a34e2e; }
+.theme-ruang-putih footer p { color: #666; }
+.theme-ruang-putih footer small { color: #aaa; }
+/* Gerak Ruang Putih: BUKAN hanya fade — ada translate + tilt 3D.
+   Hero masuk saat load; kartu galeri masuk berurutan (stagger) dengan
+   geser horizontal + tilt saat strip terlihat. */
+@keyframes rp-hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rp-art-in {
+  from { opacity: 0; transform: translateY(12px) rotateY(8deg); }
+  to { opacity: 1; transform: translateY(0) rotateY(0); }
+}
+@keyframes rp-card-in {
+  from { opacity: 0; transform: translateX(24px) rotateY(6deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+.theme-ruang-putih .rp-hero-copy { animation: rp-hero-in .6s cubic-bezier(.16,1,.3,1) both; }
+.theme-ruang-putih .rp-hero-art { perspective: 1000px; }
+.theme-ruang-putih .rp-art { animation: rp-art-in .7s cubic-bezier(.16,1,.3,1) .1s both; }
+.theme-ruang-putih .gallery.is-visible .gallery-card { animation: rp-card-in .6s cubic-bezier(.16,1,.3,1) backwards; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(1) { animation-delay: .05s; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(2) { animation-delay: .16s; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(3) { animation-delay: .27s; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(4) { animation-delay: .38s; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(5) { animation-delay: .49s; }
+.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(6) { animation-delay: .6s; }
+@media(max-width:800px){
+  .theme-ruang-putih .hero { grid-template-columns: 1fr; gap: 32px; padding: 60px 24px; }
+  .theme-ruang-putih .rp-hero-art { justify-content: flex-start; }
+  .theme-ruang-putih .rp-art { width: 220px; height: 280px; }
+  .theme-ruang-putih .schedule-line { flex-wrap: wrap; gap: 28px; }
+}
+@media(max-width:520px){
+  .theme-ruang-putih .section { padding: 64px 20px; }
+  .theme-ruang-putih .hero { padding: 48px 20px; }
+  .theme-ruang-putih .hero h1 { font-size: clamp(2.6rem,11vw,3.4rem); }
+  .theme-ruang-putih .rp-art { width: 180px; height: 230px; }
+  .theme-ruang-putih .gallery-strip .gallery-card { flex-basis: 240px; height: 300px; }
+  .theme-ruang-putih .rsvp form { padding: 24px; }
+  .theme-ruang-putih .schedule-line { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .theme-ruang-putih .schedule .text-link { margin-left: 0; }
+}

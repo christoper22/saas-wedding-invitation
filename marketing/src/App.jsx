@@ -113,8 +113,8 @@ const THEMES = [
     desc: 'Tema kedua — sudah live. Sakral dan tenang, dengan garis doa dan aksen emas.',
   },
   {
-    name: 'Ruang Putih', state: 'soon', art: null, demo: null,
-    desc: 'Tema ketiga — segera hadir. Desain masih dibuat.',
+    name: 'Ruang Putih', state: 'live', art: 'art-ruang-putih', demo: `${DEMO_URL}?theme=ruang-putih`,
+    desc: 'Tema ketiga — sudah live. Modern minimal, berani kosong.',
   },
 ];
 
@@ -123,7 +123,7 @@ function Themes() {
     <section className="section themes" id="tema">
       <span className="section-kicker">03 / GALERI TEMA</span>
       <h2>Galeri Tema</h2>
-      <p className="lead">Dua dari tiga tema sudah live.</p>
+      <p className="lead">Tiga tema sudah live.</p>
       <div className="theme-grid">
         {THEMES.map((t) => (
           <article key={t.name} className={`theme-card${t.state === 'soon' ? ' theme-soon' : ''}`}>
@@ -173,7 +173,7 @@ function Features() {
 
 const TIERS = [
   { name: 'Dasar', price: 'Rp149.000', cta: 'Pesan Dasar', premium: false, themes: 'Senja di Taman' },
-  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true, themes: 'semua 3 tema (tema 3 menyusul)' },
+  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true, themes: 'semua 3 tema' },
 ];
 
 function Pricing() {
