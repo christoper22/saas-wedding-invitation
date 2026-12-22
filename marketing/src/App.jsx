@@ -105,15 +105,15 @@ function HowItWorks() {
 
 const THEMES = [
   {
-    name: 'Senja di Taman', state: 'live', art: 'art-sunrise',
+    name: 'Senja di Taman', state: 'live', art: 'art-sunrise', demo: DEMO_URL,
     desc: 'Tema pertama — sudah live. Hangat dan tenang, dengan matahari dan bukit dari seni CSS.',
   },
   {
-    name: 'Sakral / Formal', state: 'soon', art: null,
-    desc: 'Tema kedua — segera hadir. Desain masih dibuat.',
+    name: 'Khusyuk', state: 'live', art: 'art-khusyuk', demo: `${DEMO_URL}?theme=khusyuk`,
+    desc: 'Tema kedua — sudah live. Sakral dan tenang, dengan garis doa dan aksen emas.',
   },
   {
-    name: 'Modern Minimal', state: 'soon', art: null,
+    name: 'Ruang Putih', state: 'soon', art: null, demo: null,
     desc: 'Tema ketiga — segera hadir. Desain masih dibuat.',
   },
 ];
@@ -123,18 +123,18 @@ function Themes() {
     <section className="section themes" id="tema">
       <span className="section-kicker">03 / GALERI TEMA</span>
       <h2>Galeri Tema</h2>
-      <p className="lead">Tema pertama — tema baru menyusul.</p>
+      <p className="lead">Dua dari tiga tema sudah live.</p>
       <div className="theme-grid">
         {THEMES.map((t) => (
           <article key={t.name} className={`theme-card${t.state === 'soon' ? ' theme-soon' : ''}`}>
             {t.art
-              ? <div className={`theme-art ${t.art}`} aria-hidden="true"><div className="sun" /></div>
+              ? <div className={`theme-art ${t.art}`} aria-hidden="true">{t.art === 'art-sunrise' && <div className="sun" />}</div>
               : <div className="theme-art theme-art-empty" aria-hidden="true"><span>Segera hadir</span></div>}
             <div className="theme-body">
               <h3>{t.name}</h3>
               <p>{t.desc}</p>
               {t.state === 'live'
-                ? <a className="text-link" href={DEMO_URL} target="_blank" rel="noopener noreferrer">Lihat demo <span aria-hidden="true">↗</span></a>
+                ? <a className="text-link" href={t.demo} target="_blank" rel="noopener noreferrer">Lihat demo <span aria-hidden="true">↗</span></a>
                 : <span className="theme-badge">Segera hadir</span>}
             </div>
           </article>
@@ -173,7 +173,7 @@ function Features() {
 
 const TIERS = [
   { name: 'Dasar', price: 'Rp149.000', cta: 'Pesan Dasar', premium: false, themes: 'Senja di Taman' },
-  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true, themes: 'semua 3 tema (tema 2 & 3 menyusul)' },
+  { name: 'Premium', price: 'Rp199.000', cta: 'Pesan Premium', premium: true, themes: 'semua 3 tema (tema 3 menyusul)' },
 ];
 
 function Pricing() {

@@ -258,6 +258,15 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
 .theme-art .sun { width: 100px; height: 100px; }
 /* .art-sunrise adalah SENI TEMA (lihat catatan di .hero-art). */
 .art-sunrise { background: radial-gradient(circle at 55% 42%, #FFE7AC 0 16%, transparent 17%), linear-gradient(160deg, #E6A982 0 50%, #8C9F7C 50% 72%, #395843 72%); }
+/* .art-khusyuk adalah SENI TEMA "Khusyuk": garis doa vertikal + titik emas
+   di atas latar ivory — cerminan signature tema (bukan foto). */
+.art-khusyuk {
+  background-color: #F7F3EA;
+  background-image:
+    radial-gradient(circle at 50% 40%, #A68A4B 0 6px, transparent 7px),
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(166,138,75,.55) calc(50% - .5px), rgba(166,138,75,.55) calc(50% + .5px), transparent calc(50% + .5px));
+  background-repeat: no-repeat;
+}
 .theme-art-empty {
   display: flex;
   align-items: center;

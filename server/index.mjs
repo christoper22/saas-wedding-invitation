@@ -94,7 +94,7 @@ app.put('/api/admin/invitation',auth,(req,res) => {
   const title=safeText(req.body.title),a=safeText(req.body.couple_a),b=safeText(req.body.couple_b),date=safeText(req.body.event_date,10),venue=safeText(req.body.venue);
   if (!title || !a || !b || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !venue) return res.status(400).json({error:'Complete title, couple, date, and venue'});
   const input=req.body.settings || {};
-  const settings={intro:safeText(input.intro,400),address:safeText(input.address,200),map_url:safeText(input.map_url,500),akad_time:safeText(input.akad_time,30),resepsi_time:safeText(input.resepsi_time,30),bank_accounts:Array.isArray(input.bank_accounts)?input.bank_accounts.slice(0,3).map(x=>({bank:safeText(x.bank,80),number:safeText(x.number,80),name:safeText(x.name,80)})):[]};
+  const settings={theme:['senja','khusyuk','ruang-putih'].includes(input.theme)?input.theme:'senja',intro:safeText(input.intro,400),address:safeText(input.address,200),map_url:safeText(input.map_url,500),akad_time:safeText(input.akad_time,30),resepsi_time:safeText(input.resepsi_time,30),bank_accounts:Array.isArray(input.bank_accounts)?input.bank_accounts.slice(0,3).map(x=>({bank:safeText(x.bank,80),number:safeText(x.number,80),name:safeText(x.name,80)})):[]};
   if (settings.map_url && !/^https:\/\//i.test(settings.map_url)) return res.status(400).json({error:'Map URL must start with https://'});
   const old=invitationFor(req.tenantId);
   if (old) db.prepare('UPDATE invitations SET title=?,couple_a=?,couple_b=?,event_date=?,venue=?,settings_json=? WHERE id=? AND tenant_id=?').run(title,a,b,date,venue,JSON.stringify(settings),old.id,req.tenantId);

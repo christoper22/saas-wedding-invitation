@@ -63,3 +63,91 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .details.is-visible .event-card { animation: card-enter-3d .7s cubic-bezier(.16,1,.3,1) backwards; }
 .details.is-visible .event-card:nth-child(1) { animation-delay: .05s; }
 .details.is-visible .event-card:nth-child(2) { animation-delay: .18s; }
+
+/* ---------- Tema 2 "Khusyuk" (sakral) — lihat DESIGN-tema-2.md ----------
+   Varian struktural, bukan ganti warna Senja. Palet: warm ivory #F7F3EA,
+   dark deep green #1E3A2F, calm gold #A68A4B (dekorasi saja). Gerak
+   restrained dan khidmat — TIDAK ADA animasi festive. CSS keyframes saja
+   (jalan di HP/sentuh). Semua dimatikan di prefers-reduced-motion oleh
+   blok generic di atas. */
+.theme-khusyuk { background: #f7f3ea; color: #1e3a2f; position: relative; }
+.theme-khusyuk .section { padding: 120px clamp(24px,8vw,150px); }
+.theme-khusyuk .section-kicker { color: #a68a4b; }
+.theme-khusyuk h2 i, .theme-khusyuk footer i { color: #a68a4b; }
+.theme-khusyuk .brand { color: #a68a4b; }
+.theme-khusyuk .topbar { border-bottom-color: #e3dcc8; }
+.theme-khusyuk .topbar > span:last-child { color: #8a8578; }
+.theme-khusyuk .button.primary { background: #1e3a2f; }
+.theme-khusyuk .button.primary:hover { background: #2a4a3c; }
+.theme-khusyuk :focus-visible { outline-color: #a68a4b; }
+/* Hero Khusyuk: satu kolom, tengah, tanpa panel seni (tanpa matahari/bukit).
+   Nama besar tapi lebih tenang dari Senja. */
+.theme-khusyuk .hero { display: block; min-height: 0; padding: 96px clamp(24px,5vw,80px) 80px; text-align: center; }
+.theme-khusyuk .hero-copy { padding: 0; max-width: 760px; margin: 0 auto; }
+.theme-khusyuk .hero h1 { font-size: clamp(3.4rem,7vw,6.4rem); }
+.theme-khusyuk .hero h1 em { color: #a68a4b; }
+.theme-khusyuk .hero-date { color: #1e3a2f; }
+.theme-khusyuk .eyebrow { color: #a68a4b; }
+.theme-khusyuk .small-caps { color: #8a8578; }
+/* Garis doa: satu garis vertikal tipis di margin kiri, dari cover sampai
+   penutup. Titik emas kecil bertumpu di atas nama mempelai (di cover). */
+.theme-khusyuk .prayer-line { position: absolute; top: 0; bottom: 0; left: 14px; width: 1px; background: linear-gradient(180deg, rgba(166,138,75,.45), rgba(166,138,75,.10)); transform-origin: top; animation: prayer-line-grow 1.4s ease-out both; pointer-events: none; }
+@keyframes prayer-line-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.theme-khusyuk .prayer-dot { width: 10px; height: 10px; border-radius: 50%; background: #a68a4b; margin: 0 auto 28px; animation: prayer-dot-in 1s ease-out .3s both; }
+@keyframes prayer-dot-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+/* Doa pembuka: teks intro pasangan sebagai blok doa, tengah, serif miring. */
+.theme-khusyuk .prayer { text-align: center; }
+.theme-khusyuk .prayer-text { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(1.35rem,2.5vw,1.9rem); line-height: 1.7; color: #1e3a2f; max-width: 640px; margin: 0 auto; }
+/* Pasangan: dua kartu vertikal (satu per mempelai), tinggi, tanpa bayangan. */
+.theme-khusyuk .couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; perspective: 1000px; }
+.theme-khusyuk .couple-card { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 20px; border: 1px solid #d8cdb4; background: #fffdf8; }
+.theme-khusyuk .couple-num { color: #a68a4b; font-family: Fraunces, Georgia, serif; font-style: italic; }
+.theme-khusyuk .couple-card h3 { font-size: clamp(2rem,4vw,3rem); margin: 0; }
+/* Jadwal: SATU kartu (Akad + Resepsi), waktu besar, peta di bawah,
+   countdown kecil di bawah. */
+.theme-khusyuk .schedule { text-align: center; }
+.theme-khusyuk .schedule-card { max-width: 640px; margin: 0 auto; padding: 48px 24px; border: 1px solid #d8cdb4; background: #fffdf8; }
+.theme-khusyuk .schedule-card h3 { font-size: 2rem; margin: 8px 0; }
+.theme-khusyuk .schedule-card p { color: #687064; }
+.theme-khusyuk .schedule-card strong { color: #1e3a2f; font-size: 1.5rem; }
+.theme-khusyuk .schedule-card .divider { background: #a68a4b; }
+.theme-khusyuk .schedule-card .venue-name { font-family: Fraunces, Georgia, serif; font-size: 1.3rem; color: #1e3a2f !important; }
+.theme-khusyuk .schedule .text-link { color: #a68a4b; border-bottom-color: #a68a4b; margin-top: 24px; }
+.theme-khusyuk .schedule .text-link span { margin-left: 30px; }
+.theme-khusyuk .countdown-small { margin-top: 36px; display: flex; justify-content: center; }
+.theme-khusyuk .countdown-small .countdown { gap: 16px; margin: 0; }
+.theme-khusyuk .countdown-small .countdown strong { font-size: 1.4rem; }
+.theme-khusyuk .countdown-small .countdown span { color: #8a8578; }
+/* Galeri Khusyuk: strip vertikal 3 foto (seni CSS, diredam sepia). */
+.theme-khusyuk .gallery .section-heading { display: block; text-align: center; margin-bottom: 40px; }
+.theme-khusyuk .gallery-vertical { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 720px; margin: 0 auto; perspective: 1000px; }
+.theme-khusyuk .gallery-vertical .gallery-card { height: 260px; filter: sepia(.25) saturate(.85); }
+/* RSVP & amplop Khusyuk: tanpa bayangan berat, border tipis, aksen emas. */
+.theme-khusyuk .rsvp { background: transparent; }
+.theme-khusyuk .rsvp form { background: #fffdf8; box-shadow: none; border: 1px solid #d8cdb4; }
+.theme-khusyuk .rsvp input, .theme-khusyuk .rsvp textarea { border-color: #d8cdb4; outline-color: #a68a4b; }
+.theme-khusyuk .radio-row button.selected { background: #1e3a2f; }
+.theme-khusyuk .bank-card { border-color: #d8cdb4; box-shadow: none; }
+.theme-khusyuk .bank-card span { color: #a68a4b; }
+.theme-khusyuk footer .brand { color: #a68a4b; }
+/* Kartu Khusyuk: masuk dengan tilt 3D yang sangat pelan (sudut kecil,
+   durasi lebih lambat dari tema 1) — khidmat, tanpa gerakan festive. */
+@keyframes card-enter-khusyuk {
+  from { opacity: 0; transform: translateY(20px) scale(.98) rotateX(4deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+.theme-khusyuk .couple.is-visible .couple-card,
+.theme-khusyuk .gallery.is-visible .gallery-card,
+.theme-khusyuk .schedule.is-visible .schedule-card { animation: card-enter-khusyuk .8s cubic-bezier(.16,1,.3,1) backwards; }
+.theme-khusyuk .couple.is-visible .couple-card:nth-child(2) { animation-delay: .12s; }
+.theme-khusyuk .gallery.is-visible .gallery-card:nth-child(2) { animation-delay: .12s; }
+.theme-khusyuk .gallery.is-visible .gallery-card:nth-child(3) { animation-delay: .24s; }
+@media(max-width:520px){
+  .theme-khusyuk .section { padding: 80px 20px; }
+  .theme-khusyuk .hero { padding: 70px 20px 60px; }
+  .theme-khusyuk .prayer-line { left: 8px; }
+  .theme-khusyuk .couple-grid { grid-template-columns: 1fr; }
+  .theme-khusyuk .couple-card { min-height: 260px; }
+  .theme-khusyuk .gallery-vertical .gallery-card { height: 300px; }
+  .theme-khusyuk .schedule-card { padding: 36px 18px; }
+}
