@@ -1,6 +1,6 @@
 import express from 'express';
 import { createHmac, randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync, readFileSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync, unlinkSync, readdirSync, statSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { db, ensureSample, hashPassword } from './db.mjs';
@@ -196,6 +196,10 @@ app.post('/api/admin/upload',auth,express.raw({type:['image/png','image/jpeg','i
   const mime={'png':'image/png','jpg':'image/jpeg','webp':'image/webp'}[kind];
   if(!kind||req.headers['content-type']!==mime) return res.status(400).json({error:'Format foto tidak cocok'});
   const folder=join(uploadRoot,String(req.tenantId));mkdirSync(folder,{recursive:true});
+  const files=readdirSync(folder).map(name=>statSync(join(folder,name))).filter(stat=>stat.isFile());
+  // 20 item galeri + cover + couple = 22 foto; 3 slot untuk unggahan yang sedang diproses.
+  if(files.length>=25) return res.status(400).json({error:'Maksimal 25 foto per tenant'});
+  if(files.reduce((total,file)=>total+file.size,0)+b.length>100*1024*1024) return res.status(400).json({error:'Total ukuran foto per tenant maksimal 100 MB'});
   const filename=`${randomBytes(16).toString('hex')}.${kind}`;
   writeFileSync(join(folder,filename),b,{flag:'wx'});
   res.json({url:`/uploads/${req.tenantId}/${filename}`});
