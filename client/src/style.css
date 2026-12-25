@@ -100,7 +100,7 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .theme-khusyuk .prayer-text { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(1.35rem,2.5vw,1.9rem); line-height: 1.7; color: #1e3a2f; max-width: 640px; margin: 0 auto; }
 /* Pasangan: dua kartu vertikal dengan kedalaman tipis seperti batu pahat. */
 .theme-khusyuk .couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; perspective: 1000px; }
-.theme-khusyuk .couple-card { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 20px; border: 1px solid #d8cdb4; background: #fffdf8; box-shadow: 4px 7px 17px rgba(30,58,47,.055), inset 1px 1px 0 rgba(255,255,255,.7); }
+.theme-khusyuk .couple-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 28px 20px; border: 1px solid #d8cdb4; background: #fffdf8; box-shadow: 4px 7px 17px rgba(30,58,47,.055), inset 1px 1px 0 rgba(255,255,255,.7); }
 .theme-khusyuk .couple-num { color: #a68a4b; font-family: Fraunces, Georgia, serif; font-style: italic; }
 .theme-khusyuk .couple-card h3 { font-size: clamp(2rem,4vw,3rem); margin: 0; }
 /* Jadwal: SATU kartu (Akad + Resepsi), waktu besar, peta di bawah,
@@ -146,7 +146,6 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   .theme-khusyuk .hero { padding: 70px 20px 60px; }
   .theme-khusyuk .prayer-line { left: 8px; }
   .theme-khusyuk .couple-grid { grid-template-columns: 1fr; }
-  .theme-khusyuk .couple-card { min-height: 260px; }
   .theme-khusyuk .gallery-vertical .gallery-card { height: 300px; }
   .theme-khusyuk .schedule-card { padding: 36px 18px; }
 }
