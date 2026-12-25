@@ -29,8 +29,8 @@ function Countdown({date}) {
   const values=[['Hari',Math.floor(left/86400000)],['Jam',Math.floor(left/3600000)%24],['Menit',Math.floor(left/60000)%60],['Detik',Math.floor(left/1000)%60]];
   return <div className="countdown">{values.map(([label,value])=><div key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>;
 }
-function HeroDepth({quiet=false}) {
-  return <div className="hero-depth" aria-hidden="true"><i data-depth={quiet?'.04':'.08'}/><i data-depth={quiet?'.06':'.16'}/><i data-depth={quiet?'.08':'.24'}/></div>;
+function HeroDepth({quiet=false, prayer=false}) {
+  return <div className="hero-depth" aria-hidden="true"><i data-depth={prayer?'.02':quiet?'.04':'.08'}/><i data-depth={prayer?'.03':quiet?'.06':'.16'}/><i data-depth={prayer?'.04':quiet?'.08':'.24'}/></div>;
 }
 // Topbar — brand adalah nama tema.
 function Topbar({theme}) {
@@ -83,7 +83,7 @@ function KhusyukLayout({slug, i, s, gallery, rsvp}) {
     {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
     <Topbar theme="khusyuk" />
     <div className="prayer-line" aria-hidden="true" />
-    <section className="hero khusyuk-hero"><HeroDepth/><div className="hero-copy"><div className="prayer-dot" aria-hidden="true" /><div className="eyebrow">Dengan penuh syukur dan bahagia</div><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div></section>
+    <section className="hero khusyuk-hero"><HeroDepth prayer/><div className="hero-copy"><div className="prayer-dot" aria-hidden="true" /><div className="eyebrow">Dengan penuh syukur dan bahagia</div><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div></section>
     <section className="section prayer" id="doa"><span className="section-kicker">01 / DOA PEMBUKA</span><p className="prayer-text">{s.intro || 'Bersama, kami menulis babak baru dalam perjalanan ini.'}</p>{slug==='sample' && <p className="sample-note">SAMPLE · Kisah pasangan fiktif untuk demonstrasi produk.</p>}</section>
     <section className="section couple"><span className="section-kicker">02 / MEMPELAI</span><div className="couple-grid"><article className="couple-card"><span className="couple-num">I.</span><h3>{i.couple_a}</h3></article><article className="couple-card"><span className="couple-num">II.</span><h3>{i.couple_b}</h3></article></div></section>
     <section className="section schedule" id="jadwal"><span className="section-kicker">03 / JADWAL</span><article className="schedule-card"><h3>Akad Nikah</h3><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong><div className="divider" /><h3>Resepsi</h3><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong><div className="divider" /><p className="venue-name">{i.venue}</p><p>{s.address}</p></article>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}<div className="countdown-small"><Countdown date={i.event_date} /></div></section>

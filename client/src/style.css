@@ -82,8 +82,8 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .theme-khusyuk :focus-visible { outline-color: #a68a4b; }
 /* Hero Khusyuk: satu kolom, tengah, tanpa panel seni (tanpa matahari/bukit).
    Nama besar tapi lebih tenang dari Senja. */
-.theme-khusyuk .hero { display: block; min-height: 0; padding: 96px clamp(24px,5vw,80px) 80px; text-align: center; }
-.theme-khusyuk .hero-copy { padding: 0; max-width: 760px; margin: 0 auto; }
+.theme-khusyuk .hero { position: relative; display: block; min-height: 0; padding: 96px clamp(24px,5vw,80px) 80px; text-align: center; background: radial-gradient(ellipse 55% 75% at 50% 0%, rgba(166,138,75,.13), transparent 85%); }
+.theme-khusyuk .hero-copy { position: relative; z-index: 1; padding: 0; max-width: 760px; margin: 0 auto; }
 .theme-khusyuk .hero h1 { font-size: clamp(3.4rem,7vw,6.4rem); }
 .theme-khusyuk .hero h1 em { color: #a68a4b; }
 .theme-khusyuk .hero-date { color: #1e3a2f; }
@@ -91,16 +91,16 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .theme-khusyuk .small-caps { color: #8a8578; }
 /* Garis doa: satu garis vertikal tipis di margin kiri, dari cover sampai
    penutup. Titik emas kecil bertumpu di atas nama mempelai (di cover). */
-.theme-khusyuk .prayer-line { position: absolute; top: 0; bottom: 0; left: 14px; width: 1px; background: linear-gradient(180deg, rgba(166,138,75,.45), rgba(166,138,75,.10)); transform-origin: top; animation: prayer-line-grow 1.4s ease-out both; pointer-events: none; }
+.theme-khusyuk .prayer-line { position: absolute; z-index: 2; top: 0; bottom: 0; left: 14px; width: 1px; background: linear-gradient(180deg, rgba(166,138,75,.5), rgba(166,138,75,.08)); box-shadow: 0 0 9px rgba(166,138,75,.28); transform-origin: top; animation: prayer-line-grow 1.2s ease-out both; pointer-events: none; }
 @keyframes prayer-line-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.theme-khusyuk .prayer-dot { width: 10px; height: 10px; border-radius: 50%; background: #a68a4b; margin: 0 auto 28px; animation: prayer-dot-in 1s ease-out .3s both; }
-@keyframes prayer-dot-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+.theme-khusyuk .prayer-dot { width: 10px; height: 10px; border-radius: 50%; background: #a68a4b; box-shadow: 0 0 13px rgba(166,138,75,.4); margin: 0 auto 28px; animation: prayer-dot-glow 4s ease-in-out infinite; }
+@keyframes prayer-dot-glow { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
 /* Doa pembuka: teks intro pasangan sebagai blok doa, tengah, serif miring. */
 .theme-khusyuk .prayer { text-align: center; }
 .theme-khusyuk .prayer-text { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(1.35rem,2.5vw,1.9rem); line-height: 1.7; color: #1e3a2f; max-width: 640px; margin: 0 auto; }
-/* Pasangan: dua kartu vertikal (satu per mempelai), tinggi, tanpa bayangan. */
+/* Pasangan: dua kartu vertikal dengan kedalaman tipis seperti batu pahat. */
 .theme-khusyuk .couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; perspective: 1000px; }
-.theme-khusyuk .couple-card { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 20px; border: 1px solid #d8cdb4; background: #fffdf8; }
+.theme-khusyuk .couple-card { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 20px; border: 1px solid #d8cdb4; background: #fffdf8; box-shadow: 4px 7px 17px rgba(30,58,47,.055), inset 1px 1px 0 rgba(255,255,255,.7); }
 .theme-khusyuk .couple-num { color: #a68a4b; font-family: Fraunces, Georgia, serif; font-style: italic; }
 .theme-khusyuk .couple-card h3 { font-size: clamp(2rem,4vw,3rem); margin: 0; }
 /* Jadwal: SATU kartu (Akad + Resepsi), waktu besar, peta di bawah,
@@ -130,15 +130,14 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .theme-khusyuk .bank-card { border-color: #d8cdb4; box-shadow: none; }
 .theme-khusyuk .bank-card span { color: #a68a4b; }
 .theme-khusyuk footer .brand { color: #a68a4b; }
-/* Kartu Khusyuk: masuk dengan tilt 3D yang sangat pelan (sudut kecil,
-   durasi lebih lambat dari tema 1) — khidmat, tanpa gerakan festive. */
+/* Kartu Khusyuk: fade-up tenang, satu per satu. */
 @keyframes card-enter-khusyuk {
-  from { opacity: 0; transform: translateY(20px) scale(.98) rotateX(4deg); }
-  to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .theme-khusyuk .couple.is-visible .couple-card,
 .theme-khusyuk .gallery.is-visible .gallery-card,
-.theme-khusyuk .schedule.is-visible .schedule-card { animation: card-enter-khusyuk .8s cubic-bezier(.16,1,.3,1) backwards; }
+.theme-khusyuk .schedule.is-visible .schedule-card { animation: card-enter-khusyuk .9s ease-out backwards; }
 .theme-khusyuk .couple.is-visible .couple-card:nth-child(2) { animation-delay: .12s; }
 .theme-khusyuk .gallery.is-visible .gallery-card:nth-child(2) { animation-delay: .12s; }
 .theme-khusyuk .gallery.is-visible .gallery-card:nth-child(3) { animation-delay: .24s; }
@@ -329,3 +328,22 @@ html.js-reveal .theme-ruang-putih .section { transition: opacity .55s cubic-bezi
   .public-page .light-particles { display: none; }
   .theme-ruang-putih .rp-art, .theme-ruang-putih .rp-hero-art::before, .theme-ruang-putih .gallery-strip .gallery-card, .theme-ruang-putih .rp-gallery-item { transform: none !important; transition: none !important; }
 }
+
+/* Khusyuk: lorong arch memakai tiga lapisan hero dan parallax bersama. */
+.theme-khusyuk .hero-depth { color: #1e3a2f; }
+.theme-khusyuk .hero-depth i {
+  top: auto; right: auto; bottom: -36%; left: calc(50% - min(48vw, 490px));
+  width: min(96vw, 980px); height: 145%; aspect-ratio: auto;
+  border-radius: 50% 50% 0 0; border-bottom: 0;
+  opacity: .06;
+}
+.theme-khusyuk .hero-depth i:nth-child(2) { top: auto; right: auto; bottom: -36%; left: calc(50% - min(39vw, 395px)); width: min(78vw, 790px); height: 124%; opacity: .12; }
+.theme-khusyuk .hero-depth i:nth-child(3) { top: auto; right: auto; bottom: -36%; left: calc(50% - min(30vw, 305px)); width: min(60vw, 610px); height: 103%; opacity: .2; }
+
+html.js-reveal .theme-khusyuk .section { transition: opacity .9s ease-out, transform .9s ease-out; }
+.theme-khusyuk .hero-depth { animation: opening-in .9s ease-out both; }
+.theme-khusyuk .hero .eyebrow { animation: opening-in .9s ease-out .12s both; }
+.theme-khusyuk .hero .small-caps { animation: opening-in .9s ease-out .24s both; }
+.theme-khusyuk .hero h1 { animation: opening-in .9s ease-out .36s both; }
+.theme-khusyuk .hero .hero-date { animation: opening-in .9s ease-out .48s both; }
+.theme-khusyuk .hero .button { animation: opening-in .9s ease-out .6s both; }
