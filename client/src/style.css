@@ -161,6 +161,7 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
    prefers-reduced-motion oleh blok generic di atas. */
 .theme-ruang-putih { background: #fff; color: #1a1a1a; }
 .theme-ruang-putih .section { padding: 90px clamp(24px,8vw,150px); }
+html.js-reveal .theme-ruang-putih .section { transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1); }
 .theme-ruang-putih .section-kicker { color: #999; letter-spacing: .2em; }
 .theme-ruang-putih h2 i { color: #a34e2e; }
 .theme-ruang-putih .brand { color: #1a1a1a; }
@@ -174,11 +175,16 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
    (bukan full-bleed), satu tombol. Tanpa countdown besar, tanpa ornamen. */
 .theme-ruang-putih .hero { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; min-height: 0; padding: 80px clamp(24px,5vw,80px); }
 .theme-ruang-putih .rp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 0; }
-.theme-ruang-putih .hero h1 { font-size: clamp(3rem,6vw,5.4rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; }
+.theme-ruang-putih .hero h1 { font-size: clamp(3rem,6vw,5.4rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; text-shadow: 0 2px 8px #1a1a1a0a; }
 .theme-ruang-putih .hero h1 em { display: inline; font-size: .72em; color: #a34e2e; }
 .theme-ruang-putih .hero-date { font-size: 1.25rem; color: #555; margin-bottom: 28px; }
-.theme-ruang-putih .rp-hero-art { display: flex; justify-content: center; }
-.theme-ruang-putih .rp-art { width: 280px; height: 360px; background: #f4f4f2; border: 1px solid #e8e8e6; position: relative; }
+.theme-ruang-putih .rp-hero-art { display: flex; justify-content: center; perspective: 1000px; animation: rp-art-in .7s cubic-bezier(.16,1,.3,1) .1s both; }
+.theme-ruang-putih .rp-hero-art::before { content: ''; position: absolute; width: 280px; height: 360px; background: #1a1a1a; opacity: var(--shadow-opacity,.28); transform: translate3d(var(--shadow-x,0px),var(--shadow-y,8px),-20px) scale(var(--shadow-scale,1)); filter: blur(20px); transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .6s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+.theme-ruang-putih .rp-art { width: 280px; height: 360px; background: #f4f4f2; border: 1px solid #e8e8e6; position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.theme-ruang-putih .hero-depth i { border: 0; border-top: 1px solid #f4f4f2; border-left: 1px solid #f4f4f2; border-radius: 0; width: 33%; height: 55%; opacity: 1; }
+.theme-ruang-putih .hero-depth i:nth-child(1) { top: 0; left: 16%; right: auto; }
+.theme-ruang-putih .hero-depth i:nth-child(2) { top: 25%; left: 49%; right: auto; width: 33%; }
+.theme-ruang-putih .hero-depth i:nth-child(3) { top: 50%; left: 16%; bottom: auto; width: 33%; }
 .theme-ruang-putih .rp-art::before { content: ''; position: absolute; left: 50%; top: 24px; bottom: 24px; width: 1px; background: #a34e2e; opacity: .6; }
 .theme-ruang-putih .rp-art::after { content: ''; position: absolute; left: 50%; top: 44%; width: 10px; height: 10px; border-radius: 50%; background: #a34e2e; transform: translateX(-50%); }
 /* Info cepat: 3 baris (label + nilai), pemisah hanya ruang — tanpa border. */
@@ -198,8 +204,11 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
 .theme-ruang-putih .schedule .text-link span { margin-left: 12px; }
 /* Galeri Ruang Putih: strip horizontal yang bisa di-swipe (scroll-snap).
    Kartu diredam (saturasi turun) agar selaras dengan palet minimal. */
-.theme-ruang-putih .gallery-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; perspective: 1000px; }
-.theme-ruang-putih .gallery-strip .gallery-card { flex: 0 0 280px; height: 340px; scroll-snap-align: start; filter: saturate(.75); }
+.theme-ruang-putih .gallery-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px 0 28px; perspective: 1000px; }
+.theme-ruang-putih .rp-gallery-item { position: relative; flex: 0 0 280px; scroll-snap-align: start; }
+.theme-ruang-putih .rp-gallery-item::before { content: ''; position: absolute; inset: 8px; background: #1a1a1a; opacity: .18; filter: blur(12px); pointer-events: none; }
+.theme-ruang-putih .gallery-strip .gallery-card { height: 340px; filter: saturate(.75); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.theme-ruang-putih .gallery.is-visible .gallery-card { animation: none; }
 .theme-ruang-putih .gallery-strip::-webkit-scrollbar { height: 4px; }
 .theme-ruang-putih .gallery-strip::-webkit-scrollbar-thumb { background: #ddd; }
 /* RSVP & amplop Ruang Putih: tanpa bayangan, border tipis, ringkas. */
@@ -227,36 +236,35 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes rp-art-in {
-  from { opacity: 0; transform: translateY(12px) rotateY(8deg); }
-  to { opacity: 1; transform: translateY(0) rotateY(0); }
-}
+@keyframes rp-art-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes rp-card-in {
-  from { opacity: 0; transform: translateX(24px) rotateY(6deg); }
-  to { opacity: 1; transform: translateX(0) rotateY(0); }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
+@keyframes rp-shadow-in { from { opacity: 0; transform: translateY(12px); } to { opacity: .18; transform: none; } }
 .theme-ruang-putih .rp-hero-copy { animation: rp-hero-in .6s cubic-bezier(.16,1,.3,1) both; }
-.theme-ruang-putih .rp-hero-art { perspective: 1000px; }
-.theme-ruang-putih .rp-art { animation: rp-art-in .7s cubic-bezier(.16,1,.3,1) .1s both; }
-.theme-ruang-putih .gallery.is-visible .gallery-card { animation: rp-card-in .6s cubic-bezier(.16,1,.3,1) backwards; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(1) { animation-delay: .05s; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(2) { animation-delay: .16s; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(3) { animation-delay: .27s; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(4) { animation-delay: .38s; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(5) { animation-delay: .49s; }
-.theme-ruang-putih .gallery.is-visible .gallery-card:nth-child(6) { animation-delay: .6s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item { animation: rp-card-in .6s cubic-bezier(.16,1,.3,1) backwards; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item::before { animation: rp-shadow-in .6s cubic-bezier(.16,1,.3,1) backwards; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(1) { --delay: .05s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(2) { --delay: .16s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(3) { --delay: .27s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(4) { --delay: .38s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(5) { --delay: .49s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item:nth-child(6) { --delay: .6s; }
+.theme-ruang-putih .gallery.is-visible .rp-gallery-item, .theme-ruang-putih .gallery.is-visible .rp-gallery-item::before { animation-delay: var(--delay, .6s); }
 @media(max-width:800px){
   .theme-ruang-putih .hero { grid-template-columns: 1fr; gap: 32px; padding: 60px 24px; }
   .theme-ruang-putih .rp-hero-art { justify-content: flex-start; }
-  .theme-ruang-putih .rp-art { width: 220px; height: 280px; }
+  .theme-ruang-putih .rp-art, .theme-ruang-putih .rp-hero-art::before { width: 220px; height: 280px; }
   .theme-ruang-putih .schedule-line { flex-wrap: wrap; gap: 28px; }
 }
 @media(max-width:520px){
   .theme-ruang-putih .section { padding: 64px 20px; }
   .theme-ruang-putih .hero { padding: 48px 20px; }
   .theme-ruang-putih .hero h1 { font-size: clamp(2.6rem,11vw,3.4rem); }
-  .theme-ruang-putih .rp-art { width: 180px; height: 230px; }
-  .theme-ruang-putih .gallery-strip .gallery-card { flex-basis: 240px; height: 300px; }
+  .theme-ruang-putih .rp-art, .theme-ruang-putih .rp-hero-art::before { width: 180px; height: 230px; }
+  .theme-ruang-putih .rp-gallery-item { flex-basis: 240px; }
+  .theme-ruang-putih .gallery-strip .gallery-card { height: 300px; }
   .theme-ruang-putih .rsvp form { padding: 24px; }
   .theme-ruang-putih .schedule-line { flex-direction: column; align-items: flex-start; gap: 20px; }
   .theme-ruang-putih .schedule .text-link { margin-left: 0; }
@@ -319,4 +327,5 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   .public-page *, .public-page *::before, .public-page *::after { animation: none !important; }
   .public-page .hero-art, .public-page .hero-depth, .public-page .hero h1, .public-page .hero .hero-date, .public-page .hero .button, .public-page .hero .countdown, .public-page .section, .public-page .gallery-card { opacity: 1 !important; transform: none !important; transition: opacity 250ms ease !important; }
   .public-page .light-particles { display: none; }
+  .theme-ruang-putih .rp-art, .theme-ruang-putih .rp-hero-art::before, .theme-ruang-putih .gallery-strip .gallery-card, .theme-ruang-putih .rp-gallery-item { transform: none !important; transition: none !important; }
 }

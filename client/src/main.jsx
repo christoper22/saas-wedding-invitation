@@ -29,8 +29,8 @@ function Countdown({date}) {
   const values=[['Hari',Math.floor(left/86400000)],['Jam',Math.floor(left/3600000)%24],['Menit',Math.floor(left/60000)%60],['Detik',Math.floor(left/1000)%60]];
   return <div className="countdown">{values.map(([label,value])=><div key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>;
 }
-function HeroDepth() {
-  return <div className="hero-depth" aria-hidden="true"><i data-depth=".08"/><i data-depth=".16"/><i data-depth=".24"/></div>;
+function HeroDepth({quiet=false}) {
+  return <div className="hero-depth" aria-hidden="true"><i data-depth={quiet?'.04':'.08'}/><i data-depth={quiet?'.06':'.16'}/><i data-depth={quiet?'.08':'.24'}/></div>;
 }
 // Topbar — brand adalah nama tema.
 function Topbar({theme}) {
@@ -102,11 +102,11 @@ function RuangPutihLayout({slug, i, s, gallery, rsvp}) {
   return <main className="public-page theme-ruang-putih">
     {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
     <Topbar theme="ruang-putih" />
-    <section className="hero rp-hero"><HeroDepth/><div className="rp-hero-copy"><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div><div className="rp-hero-art" aria-hidden="true"><div className="rp-art" /></div></section>
+    <section className="hero rp-hero"><HeroDepth quiet/><div className="rp-hero-copy"><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div><div className="rp-hero-art" aria-hidden="true"><div className="rp-art" /></div></section>
     <section className="section quick-info"><div className="quick-line"><span>Tanggal</span><strong>{fmtDate(i.event_date)}</strong></div><div className="quick-line"><span>Waktu</span><strong>{s.akad_time || '09.00'} &amp; {s.resepsi_time || '11.00–14.00'} WIB</strong></div><div className="quick-line"><span>Tempat</span><strong>{i.venue}</strong></div></section>
     <section className="section couple-names"><h2>{i.couple_a} <i>&</i> {i.couple_b}</h2></section>
     <section className="section schedule" id="jadwal"><div className="schedule-line"><div className="schedule-item"><h3>Akad Nikah</h3><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong></div><div className="schedule-item"><h3>Resepsi</h3><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong></div>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}</div></section>
-    <section className="section gallery"><div className="gallery-strip">{gallery.map((item,index)=><div className={`gallery-card art-${item.css_art}`} key={item.id}><span className="gallery-index">0{index+1}</span><div className="gallery-label">{item.title}<small>{slug==='sample'?'SAMPLE · ':''}CSS ART</small></div></div>)}</div></section>
+    <section className="section gallery"><div className="gallery-strip">{gallery.map((item,index)=><div className="rp-gallery-item" key={item.id}><div className={`gallery-card art-${item.css_art}`}><span className="gallery-index">0{index+1}</span><div className="gallery-label">{item.title}<small>{slug==='sample'?'SAMPLE · ':''}CSS ART</small></div></div></div>)}</div></section>
     <RsvpSection slug={slug} kicker="RSVP" {...rsvp} />
     <EnvelopeSection slug={slug} settings={s} kicker="AMPLOP" />
     <SiteFooter theme="ruang-putih" coupleA={i.couple_a} coupleB={i.couple_b} slug={slug} />
@@ -136,17 +136,33 @@ function PublicPage({slug}) {
     if (!hero) return;
     const layers=[...hero.querySelectorAll('[data-depth]')];
     const cards=[...page.querySelectorAll('.gallery-grid .gallery-card')];
+    const art=page.querySelector('.rp-art');
+    const artFrame=page.querySelector('.rp-hero-art');
+    const strip=page.querySelector('.gallery-strip');
+    const stripCards=[...(strip?.querySelectorAll('.gallery-card') || [])];
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    let frame=0, settle=0, previousY=window.scrollY;
+    const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+    let frame=0, settle=0, stripSettle=0, previousY=window.scrollY, previousX=strip?.scrollLeft || 0, pointer=null;
+    const tiltArt=(x,y)=>{
+      if (!art) return;
+      art.style.transform=`rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
+      artFrame.style.setProperty('--shadow-x',`${(-y*1.8).toFixed(1)}px`);
+      artFrame.style.setProperty('--shadow-y',`${(8+Math.abs(x)*1.7).toFixed(1)}px`);
+      artFrame.style.setProperty('--shadow-scale',`${(1+Math.max(Math.abs(x),Math.abs(y))*.018).toFixed(3)}`);
+      artFrame.style.setProperty('--shadow-opacity',`${(.28+Math.max(Math.abs(x),Math.abs(y))*.045).toFixed(3)}`);
+    };
+    const resetArt=()=>tiltArt(0,0);
     const clear=()=>{
       layers.forEach(el=>{el.style.transform='';});
       cards.forEach(el=>{el.style.transform='';});
+      stripCards.forEach(el=>{el.style.transform='';});
+      if (art) {art.style.transform='';['--shadow-x','--shadow-y','--shadow-scale','--shadow-opacity'].forEach(name=>artFrame.style.removeProperty(name));}
     };
     const update=()=>{
       frame=0;
       if (motion.matches) { clear(); return; }
       const travel=Math.max(-500,Math.min(500,-hero.getBoundingClientRect().top));
-      const mobile=innerWidth<=520 ? .45 : 1;
+      const mobile=art ? 1 : innerWidth<=520 ? .45 : 1;
       layers.forEach(el=>{
         const offset=travel*Number(el.dataset.depth)*mobile*.2;
         el.style.transform=`translate3d(0,${offset.toFixed(1)}px,0)`;
@@ -157,15 +173,38 @@ function PublicPage({slug}) {
         clearTimeout(settle);
         settle=setTimeout(()=>cards.forEach(el=>{el.style.transform='';}),220);
       }
+      if (art) {
+        if (pointer && finePointer.matches) tiltArt(-pointer.y*4,pointer.x*4);
+        else if (direction) {
+          tiltArt(direction*1.6,Math.max(-4,Math.min(4,travel/125)));
+          clearTimeout(settle);
+          settle=setTimeout(resetArt,260);
+        }
+      }
+      if (stripCards.length) {
+        const delta=strip.scrollLeft-previousX;
+        if (delta) {
+          const angle=Math.max(-2,Math.min(2,delta/12));
+          stripCards.forEach(el=>{el.style.transform=`rotateY(${angle.toFixed(2)}deg)`;});
+          clearTimeout(stripSettle);
+          stripSettle=setTimeout(()=>stripCards.forEach(el=>{el.style.transform='';}),180);
+        }
+        previousX=strip.scrollLeft;
+      }
       previousY=window.scrollY;
     };
     const schedule=()=>{if (!frame) frame=requestAnimationFrame(update);};
-    const onMotion=()=>{if (motion.matches) {cancelAnimationFrame(frame);frame=0;clearTimeout(settle);clear();} else schedule();};
+    const onPointerMove=e=>{if (motion.matches || !finePointer.matches) return;const box=art.getBoundingClientRect();pointer={x:Math.max(-1,Math.min(1,(e.clientX-box.left)/box.width*2-1)),y:Math.max(-1,Math.min(1,(e.clientY-box.top)/box.height*2-1))};schedule();};
+    const onPointerLeave=()=>{pointer=null;if (!motion.matches) resetArt();};
+    const onMotion=()=>{if (motion.matches) {cancelAnimationFrame(frame);frame=0;clearTimeout(settle);clearTimeout(stripSettle);pointer=null;clear();} else schedule();};
     window.addEventListener('scroll',schedule,{passive:true});
     window.addEventListener('resize',schedule,{passive:true});
+    strip?.addEventListener('scroll',schedule,{passive:true});
+    art?.addEventListener('pointermove',onPointerMove);
+    art?.addEventListener('pointerleave',onPointerLeave);
     motion.addEventListener('change',onMotion);
     schedule();
-    return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);motion.removeEventListener('change',onMotion);cancelAnimationFrame(frame);clearTimeout(settle);clear();};
+    return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);strip?.removeEventListener('scroll',schedule);art?.removeEventListener('pointermove',onPointerMove);art?.removeEventListener('pointerleave',onPointerLeave);motion.removeEventListener('change',onMotion);cancelAnimationFrame(frame);clearTimeout(settle);clearTimeout(stripSettle);clear();};
   },[data]);
   const submit=async e=>{e.preventDefault();setStatus('');try{await api(`/public/${encodeURIComponent(slug)}/rsvp`,{method:'POST',body:JSON.stringify({guest_token:guestToken,attending,message})});setStatus('Terima kasih! RSVP Anda telah tersimpan.')}catch(err){setStatus(err.message)}};
   if (error) return <div className="center-state"><h1>Undangan tidak ditemukan</h1><p>{error}</p></div>;
