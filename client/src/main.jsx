@@ -29,6 +29,9 @@ function Countdown({date}) {
   const values=[['Hari',Math.floor(left/86400000)],['Jam',Math.floor(left/3600000)%24],['Menit',Math.floor(left/60000)%60],['Detik',Math.floor(left/1000)%60]];
   return <div className="countdown">{values.map(([label,value])=><div key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>;
 }
+function HeroDepth() {
+  return <div className="hero-depth" aria-hidden="true"><i data-depth=".08"/><i data-depth=".16"/><i data-depth=".24"/></div>;
+}
 // Topbar — brand adalah nama tema.
 function Topbar({theme}) {
   return <div className="topbar">
@@ -61,7 +64,7 @@ function SenjaLayout({slug, i, s, gallery, rsvp}) {
   return <main className="public-page">
     {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
     <Topbar theme="senja" />
-    <section className="hero"><div className="hero-art"><div className="sun"/><div className="hill hill-back"/><div className="hill hill-front"/><span className="art-stamp">A CELEBRATION OF LOVE</span></div><div className="hero-copy"><div className="eyebrow">Dengan penuh syukur dan bahagia</div><div className="hero-line"/><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><Countdown date={i.event_date}/><a className="button primary" href="#details">Lihat Undangan <span>↗</span></a></div></section>
+    <section className="hero"><div className="hero-art"><div className="hero-sky"/><div className="depth-layer sun-layer" data-depth=".08"><div className="sun"/></div><div className="depth-layer" data-depth=".12"><div className="hill hill-far"/></div><div className="depth-layer" data-depth=".19"><div className="hill hill-back"/></div><div className="depth-layer" data-depth=".27"><div className="hill hill-front"/></div><div className="hero-foreground" aria-hidden="true"/><div className="light-particles" aria-hidden="true">{Array.from({length:10},(_,n)=><i key={n}/>)}</div><span className="art-stamp">A CELEBRATION OF LOVE</span></div><div className="hero-copy"><div className="eyebrow">Dengan penuh syukur dan bahagia</div><div className="hero-line"/><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><Countdown date={i.event_date}/><a className="button primary" href="#details">Lihat Undangan <span>↗</span></a></div></section>
     <section className="intro section" id="intro"><span className="section-kicker">01 / OUR STORY</span><div className="intro-content"><h2>Setiap kisah punya<br/><i>awal yang indah.</i></h2><p>{s.intro || 'Bersama, kami menulis babak baru dalam perjalanan ini.'}</p>{slug==='sample' && <p className="sample-note">SAMPLE · Kisah pasangan fiktif untuk demonstrasi produk.</p>}</div><div className="flower">✿</div></section>
     <section className="details section" id="details"><span className="section-kicker">02 / THE CELEBRATION</span><h2>Hari yang <i>istimewa</i></h2><p className="lead">Dengan segala kerendahan hati, kami mengundang Anda untuk hadir dan berbagi kebahagiaan bersama kami.</p><div className="event-grid"><article className="event-card"><span className="event-num">I.</span><h3>Akad Nikah</h3><div className="divider"/><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong></article><article className="event-card"><span className="event-num">II.</span><h3>Resepsi</h3><div className="divider"/><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong></article></div></section>
     <section className="venue section"><span className="section-kicker">03 / THE PLACE</span><div className="venue-layout"><div><h2>Tempat kita<br/><i>berjumpa.</i></h2><p className="venue-name">{i.venue}</p><p>{s.address}</p>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}</div><div className="venue-art"><div className="venue-circle"/><span>✳</span></div></div></section>
@@ -80,7 +83,7 @@ function KhusyukLayout({slug, i, s, gallery, rsvp}) {
     {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
     <Topbar theme="khusyuk" />
     <div className="prayer-line" aria-hidden="true" />
-    <section className="hero khusyuk-hero"><div className="hero-copy"><div className="prayer-dot" aria-hidden="true" /><div className="eyebrow">Dengan penuh syukur dan bahagia</div><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div></section>
+    <section className="hero khusyuk-hero"><HeroDepth/><div className="hero-copy"><div className="prayer-dot" aria-hidden="true" /><div className="eyebrow">Dengan penuh syukur dan bahagia</div><p className="small-caps">THE WEDDING OF</p><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div></section>
     <section className="section prayer" id="doa"><span className="section-kicker">01 / DOA PEMBUKA</span><p className="prayer-text">{s.intro || 'Bersama, kami menulis babak baru dalam perjalanan ini.'}</p>{slug==='sample' && <p className="sample-note">SAMPLE · Kisah pasangan fiktif untuk demonstrasi produk.</p>}</section>
     <section className="section couple"><span className="section-kicker">02 / MEMPELAI</span><div className="couple-grid"><article className="couple-card"><span className="couple-num">I.</span><h3>{i.couple_a}</h3></article><article className="couple-card"><span className="couple-num">II.</span><h3>{i.couple_b}</h3></article></div></section>
     <section className="section schedule" id="jadwal"><span className="section-kicker">03 / JADWAL</span><article className="schedule-card"><h3>Akad Nikah</h3><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong><div className="divider" /><h3>Resepsi</h3><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong><div className="divider" /><p className="venue-name">{i.venue}</p><p>{s.address}</p></article>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}<div className="countdown-small"><Countdown date={i.event_date} /></div></section>
@@ -99,7 +102,7 @@ function RuangPutihLayout({slug, i, s, gallery, rsvp}) {
   return <main className="public-page theme-ruang-putih">
     {slug==='sample' && <div className="sample-banner">SAMPLE · Undangan fiktif untuk demonstrasi. Nama, lokasi, rekening, dan galeri adalah contoh.</div>}
     <Topbar theme="ruang-putih" />
-    <section className="hero rp-hero"><div className="rp-hero-copy"><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div><div className="rp-hero-art" aria-hidden="true"><div className="rp-art" /></div></section>
+    <section className="hero rp-hero"><HeroDepth/><div className="rp-hero-copy"><h1>{i.couple_a}<em>&</em>{i.couple_b}</h1><p className="hero-date">{fmtDate(i.event_date)}</p><a className="button primary" href="#jadwal">Lihat Undangan <span>↗</span></a></div><div className="rp-hero-art" aria-hidden="true"><div className="rp-art" /></div></section>
     <section className="section quick-info"><div className="quick-line"><span>Tanggal</span><strong>{fmtDate(i.event_date)}</strong></div><div className="quick-line"><span>Waktu</span><strong>{s.akad_time || '09.00'} &amp; {s.resepsi_time || '11.00–14.00'} WIB</strong></div><div className="quick-line"><span>Tempat</span><strong>{i.venue}</strong></div></section>
     <section className="section couple-names"><h2>{i.couple_a} <i>&</i> {i.couple_b}</h2></section>
     <section className="section schedule" id="jadwal"><div className="schedule-line"><div className="schedule-item"><h3>Akad Nikah</h3><p>{fmtDate(i.event_date)}</p><strong>{s.akad_time || '09.00'} WIB</strong></div><div className="schedule-item"><h3>Resepsi</h3><p>{fmtDate(i.event_date)}</p><strong>{s.resepsi_time || '11.00–14.00'} WIB</strong></div>{s.map_url && <a className="text-link" href={s.map_url} target="_blank" rel="noopener noreferrer">Buka Peta <span>↗</span></a>}</div></section>
@@ -125,6 +128,44 @@ function PublicPage({slug}) {
     const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target)}})},{threshold:.12});
     document.querySelectorAll('.public-page .section').forEach(el=>io.observe(el));
     return ()=>io.disconnect();
+  },[data]);
+  useEffect(()=>{
+    if (!data) return;
+    const page=document.querySelector('.public-page');
+    const hero=page?.querySelector('.hero');
+    if (!hero) return;
+    const layers=[...hero.querySelectorAll('[data-depth]')];
+    const cards=[...page.querySelectorAll('.gallery-grid .gallery-card')];
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let frame=0, settle=0, previousY=window.scrollY;
+    const clear=()=>{
+      layers.forEach(el=>{el.style.transform='';});
+      cards.forEach(el=>{el.style.transform='';});
+    };
+    const update=()=>{
+      frame=0;
+      if (motion.matches) { clear(); return; }
+      const travel=Math.max(-500,Math.min(500,-hero.getBoundingClientRect().top));
+      const mobile=innerWidth<=520 ? .45 : 1;
+      layers.forEach(el=>{
+        const offset=travel*Number(el.dataset.depth)*mobile*.2;
+        el.style.transform=`translate3d(0,${offset.toFixed(1)}px,0)`;
+      });
+      const direction=Math.max(-2,Math.min(2,(window.scrollY-previousY)/16));
+      if (direction && cards.length) {
+        cards.forEach(el=>{el.style.transform=`rotateX(${direction.toFixed(2)}deg)`;});
+        clearTimeout(settle);
+        settle=setTimeout(()=>cards.forEach(el=>{el.style.transform='';}),220);
+      }
+      previousY=window.scrollY;
+    };
+    const schedule=()=>{if (!frame) frame=requestAnimationFrame(update);};
+    const onMotion=()=>{if (motion.matches) {cancelAnimationFrame(frame);frame=0;clearTimeout(settle);clear();} else schedule();};
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    motion.addEventListener('change',onMotion);
+    schedule();
+    return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);motion.removeEventListener('change',onMotion);cancelAnimationFrame(frame);clearTimeout(settle);clear();};
   },[data]);
   const submit=async e=>{e.preventDefault();setStatus('');try{await api(`/public/${encodeURIComponent(slug)}/rsvp`,{method:'POST',body:JSON.stringify({guest_token:guestToken,attending,message})});setStatus('Terima kasih! RSVP Anda telah tersimpan.')}catch(err){setStatus(err.message)}};
   if (error) return <div className="center-state"><h1>Undangan tidak ditemukan</h1><p>{error}</p></div>;

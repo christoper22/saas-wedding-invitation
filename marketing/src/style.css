@@ -508,3 +508,16 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   .hero-art .hill-front, .demo-art .hill-front,
   .section.is-visible .step-card, .section.is-visible .theme-card, .section.is-visible .price-card { animation: none !important; }
 }
+
+/* Fase A — koreografi halaman dan respons tekan. */
+@keyframes opening-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.marketing-page .hero-art { animation: opening-in .65s ease-out both; }
+.marketing-page .hero h1 { animation: opening-in .65s ease-out .1s both; }
+.marketing-page .hero .lead { animation: opening-in .65s ease-out .2s both; }
+.marketing-page .hero-cta { animation: opening-in .65s ease-out .3s both; }
+.marketing-page button, .marketing-page .button, .marketing-page .text-link { transition: transform 150ms ease; }
+.marketing-page button:active:not(:disabled), .marketing-page .button:active:not(:disabled), .marketing-page .text-link:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .marketing-page *, .marketing-page *::before, .marketing-page *::after { animation: none !important; }
+  .marketing-page .hero-art, .marketing-page .hero h1, .marketing-page .hero .lead, .marketing-page .hero-cta, .marketing-page .section { opacity: 1 !important; transform: none !important; transition: opacity 250ms ease !important; }
+}

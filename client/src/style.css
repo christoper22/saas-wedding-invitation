@@ -261,3 +261,62 @@ html.js-reveal .section.is-visible { opacity: 1; transform: none; }
   .theme-ruang-putih .schedule-line { flex-direction: column; align-items: flex-start; gap: 20px; }
   .theme-ruang-putih .schedule .text-link { margin-left: 0; }
 }
+
+/* Fase A — fondasi gerak bersama. Semua lapisan dekoratif tetap di belakang konten. */
+.public-page .hero { position: relative; isolation: isolate; overflow: hidden; }
+.public-page .hero-copy, .public-page .rp-hero-copy, .public-page .rp-hero-art { position: relative; z-index: 2; }
+.hero-depth { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-depth i { position: absolute; display: block; width: min(55vw, 460px); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; opacity: .055; }
+.hero-depth i:nth-child(1) { top: -32%; right: -12%; }
+.hero-depth i:nth-child(2) { top: 2%; right: -23%; width: min(70vw, 620px); }
+.hero-depth i:nth-child(3) { bottom: -62%; left: -22%; width: min(80vw, 720px); }
+.public-page .hero-art { z-index: 1; isolation: isolate; box-shadow: inset 0 0 38px #746b7040; }
+.public-page .hero-art::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 42px #746b7040; }
+.hero-art .depth-layer { position: absolute; inset: 0; pointer-events: none; }
+.hero-art .sun-layer { z-index: 1; }
+.hero-art .hill-far { background: #8ca48a; bottom: -17%; left: -15%; transform: rotate(-6deg); }
+.hero-art .depth-layer:has(.hill-far) { z-index: 2; }
+.hero-art .depth-layer:has(.hill-back) { z-index: 3; }
+.hero-art .depth-layer:has(.hill-front) { z-index: 4; }
+.hero-art .hill { height: 55%; }
+.hero-art .hero-sky { position: absolute; inset: 0; background: linear-gradient(170deg,#f2d7bd 0%,#eebc91 46%,#ce8a65 100%); animation: sky-breathe 24s ease-in-out infinite alternate; }
+@keyframes sky-breathe { from { opacity: .2; transform: scale(1); } to { opacity: .65; transform: scale(1.06); } }
+.hero-art .sun::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #f9dbad; opacity: .18; animation: sun-glow 8s ease-in-out infinite; }
+@keyframes sun-glow { 0%,100% { transform: scale(1); opacity: .13; } 50% { transform: scale(1.04); opacity: .22; } }
+@keyframes sun-float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+.hero-art .hill-far { animation: hill-drift-far 12s ease-in-out infinite; }
+@keyframes hill-drift-far { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-3px); } }
+.hero-foreground { position: absolute; inset: auto -4% -6% -4%; height: 17%; z-index: 4; background: #345342; opacity: .13; filter: blur(9px); pointer-events: none; }
+.light-particles { position: absolute; inset: 0 0 70px; z-index: 4; overflow: hidden; pointer-events: none; }
+.light-particles i { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #f9dbad; opacity: 0; animation: particle-rise 11s linear infinite; }
+.light-particles i:nth-child(1) { left: 9%; animation-delay: -1s; }
+.light-particles i:nth-child(2) { left: 17%; animation-delay: -7s; }
+.light-particles i:nth-child(3) { left: 28%; animation-delay: -4s; }
+.light-particles i:nth-child(4) { left: 36%; animation-delay: -9s; }
+.light-particles i:nth-child(5) { left: 46%; animation-delay: -2s; }
+.light-particles i:nth-child(6) { left: 55%; animation-delay: -6s; }
+.light-particles i:nth-child(7) { left: 65%; animation-delay: -10s; }
+.light-particles i:nth-child(8) { left: 73%; animation-delay: -3s; }
+.light-particles i:nth-child(9) { left: 84%; animation-delay: -8s; }
+.light-particles i:nth-child(10) { left: 92%; animation-delay: -5s; }
+@keyframes particle-rise { 0% { transform: translateY(0); opacity: 0; } 20%,70% { opacity: .3; } 100% { transform: translateY(-320px); opacity: 0; } }
+.hero-art .art-stamp { z-index: 6; }
+.public-page .hero h1 { animation: opening-in .65s ease-out .1s both; }
+.public-page .hero .hero-date { animation: opening-in .65s ease-out .2s both; }
+.public-page .hero .button, .public-page .hero .countdown { animation: opening-in .65s ease-out .3s both; }
+.public-page .hero-art, .public-page .hero-depth { animation: opening-in .65s ease-out both; }
+@keyframes opening-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.public-page button, .public-page .button, .public-page .text-link { transition: transform 150ms ease; }
+.public-page button:active:not(:disabled), .public-page .button:active:not(:disabled), .public-page .text-link:active { transform: scale(.98); }
+.public-page:not(.theme-khusyuk):not(.theme-ruang-putih) .hero .button { box-shadow: 0 8px 22px #f9dbad66; }
+.public-page:not(.theme-khusyuk):not(.theme-ruang-putih) .gallery-grid .gallery-card { transition: transform 250ms ease; transform-origin: center; }
+@media (max-width:520px) {
+  .hero-depth i { width: 75vw; }
+  .public-page .hero-art { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .public-page *, .public-page *::before, .public-page *::after { animation: none !important; }
+  .public-page .hero-art, .public-page .hero-depth, .public-page .hero h1, .public-page .hero .hero-date, .public-page .hero .button, .public-page .hero .countdown, .public-page .section, .public-page .gallery-card { opacity: 1 !important; transform: none !important; transition: opacity 250ms ease !important; }
+  .public-page .light-particles { display: none; }
+}
