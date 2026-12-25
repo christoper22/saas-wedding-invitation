@@ -350,7 +350,7 @@ html.js-reveal .theme-khusyuk .section { transition: opacity .9s ease-out, trans
 
 /* Fase D: kerangka admin bersama, kulit mengikuti tema. */
 .admin { --admin-bg:#f8f2e9; --admin-accent:#a8573e; --admin-border:#dbc9ba; background:var(--admin-bg); min-height:100vh; color:#292520; font-family:Arial,sans-serif; overflow-x:hidden; }
-.admin-khusyuk { --admin-bg:#fbf9f1; --admin-accent:#967738; --admin-border:#ded4b7; }
+.admin-khusyuk { --admin-bg:#fbf9f1; --admin-accent:#856a30; --admin-border:#ded4b7; }
 .admin-ruang-putih { --admin-bg:#fff; --admin-accent:#a34e2e; --admin-border:#e4e4e2; }
 .admin * { box-sizing:border-box; }
 .admin header { display:flex; justify-content:space-between; align-items:center; padding:16px max(20px,calc((100vw - 1180px)/2)); border-bottom:1px solid var(--admin-border); background:var(--admin-bg); }
@@ -433,3 +433,9 @@ html.js-reveal .theme-khusyuk .section { transition: opacity .9s ease-out, trans
 .demo-photo-credits p { width:100%; margin:0; font-weight:700; }
 .demo-photo-credits a { text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:520px){.sample-demo .khusyuk-hero .demo-photo-note { right:10px; bottom:8px; max-width:145px; font-size:.57rem; }.sample-demo .gallery-card .gallery-label { right:15px; }}
+
+/* Teks memakai turunan aksen yang lebih gelap; ornamen tetap memakai emas tema. */
+.theme-khusyuk .section-kicker,.theme-khusyuk h2 i,.theme-khusyuk .brand,.theme-khusyuk .hero h1 em,.theme-khusyuk .eyebrow,.theme-khusyuk .couple-num,.theme-khusyuk .schedule .text-link,.theme-khusyuk .bank-card span { color:#776226; }
+.theme-khusyuk .topbar>span:last-child,.theme-khusyuk .small-caps,.theme-khusyuk .countdown-small .countdown span { color:#666; }
+.theme-khusyuk footer .brand,.theme-khusyuk footer i { color:#e5c985; }
+.theme-ruang-putih .section-kicker,.theme-ruang-putih .topbar>span:last-child,.theme-ruang-putih .quick-line span,.theme-ruang-putih footer small { color:#666; }
