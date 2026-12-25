@@ -8,6 +8,8 @@ import { db, ensureSample, hashPassword } from './db.mjs';
 ensureSample();
 const app = express();
 app.disable('x-powered-by');
+// Trust X-Forwarded-For only from same-host proxies (cloudflared/Nginx); external clients cannot spoof it.
+app.set('trust proxy', 'loopback');
 app.use(express.json({ limit: '20kb' }));
 const port = Number(process.env.PORT || 3001);
 const secret = process.env.SESSION_SECRET || randomBytes(32).toString('hex');
@@ -80,7 +82,13 @@ app.post('/api/auth/login', (req,res) => {
   const slug=safeText(req.body.slug,50).toLowerCase(), email=safeText(req.body.email,254).toLowerCase(), password=req.body.password;
   if (!slug || !email || typeof password !== 'string' || !password || password.length > 1024) return res.status(401).json({error:'Invalid credentials'});
   const limitKey=`${slug}:${req.ip}`;
-  const now=Date.now(), recent=(loginFailures.get(limitKey)||[]).filter(t=>now-t<900000);
+  const now=Date.now();
+  if (loginFailures.size > 500) {
+    for (const [key,timestamps] of loginFailures) {
+      if (timestamps.every(t=>now-t>=900000)) loginFailures.delete(key);
+    }
+  }
+  const recent=(loginFailures.get(limitKey)||[]).filter(t=>now-t<900000);
   if(recent.length>=5) return res.status(429).json({error:'Invalid credentials'});
   // Resolve the tenant by slug first; the email must belong to that tenant.
   // There is no lookup by email alone: every query is scoped by tenant id.
