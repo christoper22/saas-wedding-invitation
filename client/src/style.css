@@ -175,7 +175,7 @@ html.js-reveal .theme-ruang-putih .section { transition: opacity .55s cubic-bezi
 .theme-ruang-putih .hero { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; min-height: 0; padding: 80px clamp(24px,5vw,80px); }
 .theme-ruang-putih .rp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 0; }
 .theme-ruang-putih .hero h1 { font-size: clamp(3rem,6vw,5.4rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; text-shadow: 0 2px 8px #1a1a1a0a; }
-.theme-ruang-putih .hero h1 em { display: inline; font-size: .72em; color: #a34e2e; }
+.theme-ruang-putih .hero h1 em { display: inline; font-size: .72em; color: #a34e2e; margin: 0 .2em; }
 .theme-ruang-putih .hero-date { font-size: 1.25rem; color: #555; margin-bottom: 28px; }
 .theme-ruang-putih .rp-hero-art { display: flex; justify-content: center; perspective: 1000px; animation: rp-art-in .7s cubic-bezier(.16,1,.3,1) .1s both; }
 .theme-ruang-putih .rp-hero-art::before { content: ''; position: absolute; width: 280px; height: 360px; background: #1a1a1a; opacity: var(--shadow-opacity,.28); transform: translate3d(var(--shadow-x,0px),var(--shadow-y,8px),-20px) scale(var(--shadow-scale,1)); filter: blur(20px); transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .6s cubic-bezier(.16,1,.3,1); pointer-events: none; }
