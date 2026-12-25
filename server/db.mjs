@@ -22,6 +22,9 @@ CREATE INDEX IF NOT EXISTS idx_guests_tenant_invitation ON guests(tenant_id, inv
 `);
 const columns = table => new Set(db.pragma(`table_info(${table})`).map(row => row.name));
 if (!columns('tenants').has('tier')) db.exec("ALTER TABLE tenants ADD COLUMN tier TEXT NOT NULL DEFAULT 'dasar'");
+// Tenant demo 'sample' harus Premium agar demo menampilkan ketiga tema —
+// tenant yang sudah ada sebelum migrasi mendapat default 'dasar'.
+db.prepare("UPDATE tenants SET tier = 'premium' WHERE slug = 'sample'").run();
 const galleryColumns = columns('gallery_items');
 if (!galleryColumns.has('photo_url')) db.exec('ALTER TABLE gallery_items ADD COLUMN photo_url TEXT');
 if (!galleryColumns.has('hidden')) db.exec('ALTER TABLE gallery_items ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0');
