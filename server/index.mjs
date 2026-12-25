@@ -122,7 +122,8 @@ app.post('/api/admin/password',auth,(req,res)=>{
   const [salt,stored]=tenant.password_hash.split(':');
   if(!equal(scryptSync(old_password,salt,64).toString('hex'),stored)) return res.status(401).json({error:'Password lama salah'});
   db.prepare('UPDATE tenants SET password_hash = ? WHERE id = ?').run(hashPassword(new_password),req.tenantId);
-  res.json({ok:true});
+  db.prepare('DELETE FROM sessions WHERE tenant_id = ?').run(req.tenantId);
+  res.clearCookie('session',{path:'/'}).json({ok:true});
 });
 app.post('/api/admin/logout-all',auth,(req,res)=>{db.prepare('DELETE FROM sessions WHERE tenant_id = ?').run(req.tenantId);res.clearCookie('session',{path:'/'}).json({ok:true})});
 app.get('/api/public/:slug', (req,res) => {
