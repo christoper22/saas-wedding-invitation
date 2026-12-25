@@ -8,4 +8,8 @@
 - Tautan tamu dibangun dari `PUBLIC_ORIGIN` yang dikonfigurasi, bukan header Host. Pada development, fallback ialah `http://localhost:3001`.
 - Tenant SAMPLE dibuat satu kali saat server dimulai dengan kata sandi admin acak yang tidak diketahui. Data ini hanya untuk demo visual fiktif.
 
-Implementasi saat ini adalah starter satu proses. Sebelum deployment produksi, tambahkan pembatasan laju login dan RSVP, perlindungan CSRF yang sesuai untuk origin lain, konfigurasi HTTPS dan cookie aman, backup serta pemulihan, dan pembersihan sesi kedaluwarsa.
+Fase D menambahkan migrasi aditif: `tenants.tier` (default `dasar`), tabel `guests`, serta `gallery_items.photo_url`, `hidden`, dan `sort_order`. Database lama mempertahankan `css_art NOT NULL`; foto baru memakai penanda `photo`. Tenant SAMPLE baru dibuat sebagai Premium, sedangkan tenant SAMPLE yang sudah ada tidak diubah otomatis.
+
+Admin memakai satu kerangka empat tab: Link, Tamu, Galeri, Pengaturan. Semua endpoint `/api/admin/*` membutuhkan sesi dan mengambil tenant hanya dari middleware `auth`. Pengaturan divalidasi dengan allowlist umum dan khas tema; Dasar hanya Senja, Premium tiga tema. Upload PNG/JPEG/WebP dibatasi 5 MB per berkas dan 20 item galeri per tenant, disimpan di `server/uploads/<tenantId>/` yang diabaikan Git. Daftar tamu menggabungkan RSVP berdasarkan nama undangan dan tenant. Login dibatasi lima kegagalan per slug+IP selama 15 menit; email/tenant yang tidak ditemukan tetap menjalankan scrypt dummy.
+
+Implementasi masih satu proses. Sebelum deployment produksi, siapkan backup dan pemulihan, pembersihan sesi kedaluwarsa, serta strategi rate limit lintas proses bila aplikasi diskalakan.
