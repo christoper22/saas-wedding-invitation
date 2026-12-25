@@ -18,22 +18,34 @@ const fmtDate = date => new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'num
 const THEMES = ['senja', 'khusyuk', 'ruang-putih'];
 const BUILT_THEMES = ['senja', 'khusyuk', 'ruang-putih'];
 const DEMO_PHOTOS = {
-  senja: [
-    {url:'/demo-photos/senja-siluet.jpg', name:'Burak Kağan Güneş', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-newlyweds-at-sunset-16955647/'},
-    {url:'/demo-photos/senja-buket.jpg', name:'Gizem Arslan Ok', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-holding-flowers-9552428/'}
-  ],
-  khusyuk: [
-    {url:'/demo-photos/khusyuk-cincin.jpg', name:'Polina Tankilevitch', source:'Pexels', page:'https://www.pexels.com/photo/a-couple-wearing-their-wedding-rings-5255836/'},
-    {url:'/demo-photos/khusyuk-detail.jpg', name:'roni onie', source:'Pexels', page:'https://www.pexels.com/photo/close-up-shot-of-wedding-rings-8822628/'}
-  ],
-  'ruang-putih': [
-    {url:'/demo-photos/ruang-putih-mempelai.jpg', name:'Алёна', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-8501679/'},
-    {url:'/demo-photos/ruang-putih-buket.jpg', name:'GODMODE INTRUST', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-holding-a-bouquet-of-flowers-9469632/'}
-  ]
+  senja: {
+    cover: {url:'/demo-photos/senja-siluet.jpg', name:'Burak Kağan Güneş', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-newlyweds-at-sunset-16955647/'},
+    gallery: [
+      {url:'/demo-photos/senja-buket.jpg', name:'Gizem Arslan Ok', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-holding-flowers-9552428/'},
+      {url:'/demo-photos/senja-siluet-pantai.jpg', name:'Kokyo K', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-silhouette-of-a-couple-at-sunset-16658171/'},
+      {url:'/demo-photos/senja-pantai.jpg', name:'Taryn Elliott', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-romantic-wedding-couple-standing-on-the-beach-during-sunset-8204486/'}
+    ]
+  },
+  khusyuk: {
+    cover: {url:'/demo-photos/khusyuk-cincin.jpg', name:'Polina Tankilevitch', source:'Pexels', page:'https://www.pexels.com/photo/a-couple-wearing-their-wedding-rings-5255836/'},
+    gallery: [
+      {url:'/demo-photos/khusyuk-masjid.jpg', name:'Aydın Photography', source:'Pexels', page:'https://www.pexels.com/photo/newlywed-couple-kneeling-in-a-mosque-17452104/'},
+      {url:'/demo-photos/khusyuk-nikah.jpg', name:'Hassan Shoots', source:'Pexels', page:'https://www.pexels.com/photo/wedding-nikkah-ceremony-27164177/'},
+      {url:'/demo-photos/khusyuk-detail.jpg', name:'roni onie', source:'Pexels', page:'https://www.pexels.com/photo/close-up-shot-of-wedding-rings-8822628/'}
+    ]
+  },
+  'ruang-putih': {
+    cover: {url:'/demo-photos/ruang-putih-mempelai.jpg', name:'Алёна', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-8501679/'},
+    gallery: [
+      {url:'/demo-photos/ruang-putih-buket.jpg', name:'GODMODE INTRUST', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-a-bride-holding-a-bouquet-of-flowers-9469632/'},
+      {url:'/demo-photos/ruang-putih-minimal.jpg', name:'Alexander Mass', source:'Pexels', page:'https://www.pexels.com/photo/elegant-bridal-back-view-in-minimalist-setting-28861521/'},
+      {url:'/demo-photos/ruang-putih-gaun.jpg', name:'Gioele Fazzeri', source:'Pexels', page:'https://www.pexels.com/photo/back-view-of-woman-wearing-white-wedding-dress-12558020/'}
+    ]
+  }
 };
 const demoPhotoLabel = 'Foto contoh (stand-in) — bukan pasangan sebenarnya';
 function DemoPhotoNote({slug}) { return slug==='sample' && <span className="demo-photo-note">{demoPhotoLabel}</span>; }
-function DemoPhotoCredits({slug,theme}) { return slug==='sample' && <div className="demo-photo-credits"><p>{demoPhotoLabel}</p>{DEMO_PHOTOS[theme].map(photo=><a key={photo.url} href={photo.page} target="_blank" rel="noopener noreferrer">Foto: {photo.name} · {photo.source} ↗</a>)}</div>; }
+function DemoPhotoCredits({slug,theme}) { return slug==='sample' && <div className="demo-photo-credits"><p>{demoPhotoLabel}</p>{[DEMO_PHOTOS[theme].cover,...DEMO_PHOTOS[theme].gallery].map(photo=><a key={photo.url} href={photo.page} target="_blank" rel="noopener noreferrer">Foto: {photo.name} · {photo.source} ↗</a>)}</div>; }
 
 const resolveTheme = (settings,slug) => {
   const param = new URLSearchParams(location.search).get('theme');
@@ -232,8 +244,8 @@ function PublicPage({slug}) {
   const {invitation:i}=data;
   const theme=resolveTheme(i.settings || {},slug);
   const demoPhotos=DEMO_PHOTOS[theme];
-  const s=slug==='sample'?{...i.settings,cover_photo:demoPhotos[0].url}:i.settings || {};
-  const gallery=slug==='sample'?data.gallery.map((item,index)=>({...item,photo_url:demoPhotos[index%demoPhotos.length].url})):data.gallery;
+  const s=slug==='sample'?{...i.settings,cover_photo:demoPhotos.cover.url}:i.settings || {};
+  const gallery=slug==='sample'?data.gallery.map((item,index)=>({...item,photo_url:demoPhotos.gallery[index%demoPhotos.gallery.length].url})):data.gallery;
   const rsvp={guestName,guestToken,attending,setAttending,message,setMessage,onSubmit:submit,status};
   if (theme==='khusyuk') return <KhusyukLayout slug={slug} i={i} s={s} gallery={gallery} rsvp={rsvp} />;
   if (theme==='ruang-putih') return <RuangPutihLayout slug={slug} i={i} s={s} gallery={gallery} rsvp={rsvp} />;
