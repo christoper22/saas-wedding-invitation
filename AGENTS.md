@@ -29,7 +29,7 @@ Aturan ini ditetapkan owner dan tidak boleh dilanggar.
   tamu, rekening amplop, dan isi galeri demo berlabel SAMPLE.
 - Dilarang menyalin data pernikahan asli owner dari proyek lain: tanpa nama asli,
   foto asli, database asli, daftar tamu, atau passcode.
-- Tanpa foto orang sungguhan dan tanpa foto hasil AI. Galeri demo memakai seni CSS saja.
+- Foto demo memakai foto hasil AI (pasangan fiktif, wajah boleh kelihatan) dengan label jelas "Foto contoh (AI, pasangan fiktif)". Tanpa foto orang sungguhan.
 - Tanpa teks placeholder yang terlihat publik (mis. [TEKS PLACEHOLDER]); semua teks
   publik harus final atau berlabel SAMPLE yang jelas.
 
