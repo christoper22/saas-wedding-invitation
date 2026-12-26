@@ -35,7 +35,7 @@ const DEMO_PHOTOS = {
   }
 };
 const PRAYERS = {
-  'ar-rum-21': {text:'agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang', source:'QS Ar-Rūm: 21'},
+  'ar-rum-21': {text:'...agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang', source:'QS Ar-Rūm: 21'},
   'an-nisa-1': {text:'Wahai manusia! Bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu (Adam), dan (Allah) menciptakan pasangannya (Hawa) dari (diri)-nya; dan dari keduanya Allah memperkembangbiakkan laki-laki dan perempuan yang banyak. Bertakwalah kepada Allah yang dengan nama-Nya kamu saling meminta, dan (peliharalah) hubungan kekeluargaan. Sesungguhnya Allah selalu menjaga dan mengawasimu.', source:"QS An-Nisā': 1"},
   'al-furqan-74': {text:"Dan orang-orang yang berkata, 'Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.'", source:'QS Al-Furqān: 74'}
 };
