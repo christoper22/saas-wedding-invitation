@@ -1,6 +1,18 @@
 # Kredit foto contoh demo
 
-Semua foto di bawah adalah **SAMPLE, stand-in**, bukan Aksara dan Kirana. Foto hanya ditampilkan di `/sample`; tenant mengunggah foto sendiri. Foto diunduh dan di-host lokal, bukan hotlink. Seni CSS tetap tersedia sebagai fallback.
+Foto stock di bawah **tidak dipakai demo (diganti foto AI 26 Des 2026)**. File stock tetap tersimpan di repo. Seni CSS tetap tersedia sebagai fallback.
+
+## Foto AI demo (26 Des 2026)
+
+Foto demo digenerate dengan model AI untuk pasangan fiktif Aksara & Kirana. Referensi wajah: `client/public/demo-photos/ai-reference-aksara-kirana.jpg` (tidak ditampilkan di demo). Setiap foto yang tampil berlabel **Foto contoh (AI, pasangan fiktif)**. Tiga foto per tema dipakai sebagai cover, foto mempelai, dan galeri; galeri memakai ulang ketiga file tersebut dengan crop berbeda.
+
+| Tema | File foto AI demo |
+| --- | --- |
+| Senja | `ai-senja-cover.jpg`, `ai-senja-couple.jpg`, `ai-senja-gallery.jpg` |
+| Khusyuk | `ai-khusyuk-cover.jpg`, `ai-khusyuk-couple.jpg`, `ai-khusyuk-gallery.jpg` |
+| Ruang Putih | `ai-ruang-putih-cover.jpg`, `ai-ruang-putih-couple.jpg`, `ai-ruang-putih-gallery.jpg` |
+
+## Foto stock — tidak dipakai demo (diganti foto AI 26 Des 2026)
 
 Lisensi yang diperiksa: [Pexels License](https://www.pexels.com/license/) (pemakaian gratis termasuk di situs/aplikasi dan template; dilarang menyiratkan endorsement dan menjual salinan tanpa modifikasi). Halaman setiap foto menyatakan **Free / Free to use**. Pemeriksaan halaman dan unduhan: **26 Desember 2026 WIB**.
 
@@ -19,7 +31,7 @@ Lisensi yang diperiksa: [Pexels License](https://www.pexels.com/license/) (pemak
 | Ruang Putih | Galeri 02 | `client/public/demo-photos/ruang-putih-minimal.jpg` | [Elegant Bridal Back View in Minimalist Setting](https://www.pexels.com/photo/elegant-bridal-back-view-in-minimalist-setting-28861521/) | Alexander Mass | Pexels License, Free | 26 Des 2026 WIB |
 | Ruang Putih | Galeri 03 | `client/public/demo-photos/ruang-putih-gaun.jpg` | [Back View of Woman Wearing White Wedding Dress](https://www.pexels.com/photo/back-view-of-woman-wearing-white-wedding-dress-12558020/) | Gioele Fazzeri | Pexels License, Free | 26 Des 2026 WIB |
 
-Seluruh file adalah JPEG valid, berukuran sekitar 80–320 KB. Pemeriksaan visual foto baru tidak menemukan logo/brand terbaca. Foto hanya muncul dalam layout undangan, tidak menjadi logo atau aset template standalone.
+File stock di atas tetap tersedia di repo dan tidak digunakan oleh tampilan demo.
 
 ## Hasil penelusuran shortlist awal
 

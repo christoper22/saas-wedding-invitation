@@ -38,7 +38,7 @@ const publicGalleryFor = tenantId => db.prepare('SELECT id,title,css_art,photo_u
 const allowedThemes=tier=>tier==='premium'?['senja','khusyuk','ruang-putih']:['senja'];
 const textField=(value,max,key)=>{if (value===undefined) return '';if(typeof value!=='string'||value.length>max) throw new Error(`${key}: teks maksimal ${max} karakter`);return value.trim()};
 const fields={common:{intro:600,address:200,map_url:500,akad_time:30,resepsi_time:30,nickname_a:60,nickname_b:60,dresscode:160,song_url:500,whatsapp:30,cover_photo:500,couple_photo:500,thank_you:300},senja:{story:1000,sunset_mood:20,countdown_label:60},khusyuk:{prayer_choice:20,prayer_text:600,prayer_source:160,worship_place:160,officiant:160,worship_order:500},'ruang-putih':{cover_line:60,quick_date:100,quick_time:100,quick_place:100,closing_line:120}};
-const prayers={syukur:'Ya Tuhan, tuntunlah langkah kami dalam kasih dan syukur.',kasih:'Semoga kasih dan kebaikan menyertai perjalanan kami.',damai:'Kiranya damai dan kebijaksanaan memenuhi rumah kami.'};
+const prayers={'ar-rum-21':'QS Ar-Rūm: 21','an-nisa-1':"QS An-Nisā': 1",'al-furqan-74':'QS Al-Furqān: 74'};
 function validatedSettings(input,tenantId,tier){
   if(!input||typeof input!=='object'||Array.isArray(input)) throw new Error('Pengaturan tidak valid');
   const theme=input.theme;
@@ -53,7 +53,7 @@ function validatedSettings(input,tenantId,tier){
   if(settings.whatsapp&&!/^\+?[0-9]{8,16}$/.test(settings.whatsapp)) throw new Error('Nomor WhatsApp tidak valid');
   if(theme==='senja'&&settings.sunset_mood&&!['lembut','hangat','temaram'].includes(settings.sunset_mood)) throw new Error('Nuansa senja tidak valid');
   if(theme==='khusyuk'){
-    if(!['syukur','kasih','damai','sendiri',''].includes(settings.prayer_choice)) throw new Error('Pilihan doa tidak valid');
+    if(![...Object.keys(prayers),'sendiri',''].includes(settings.prayer_choice)) throw new Error('Pilihan doa tidak valid');
     if(settings.prayer_choice==='sendiri'&&(!settings.prayer_text||!settings.prayer_source)) throw new Error('Teks doa sendiri wajib mencantumkan sumber');
     if(settings.worship_order.split('\n').length>5) throw new Error('Urutan ibadah maksimal 5 baris');
   }
