@@ -105,8 +105,8 @@ function HowItWorks() {
 
 const THEMES = [
   {
-    name: 'Senja di Taman', state: 'live', art: 'art-sunrise', demo: DEMO_URL,
-    desc: 'Tema pertama — sudah live. Hangat dan tenang, dengan matahari dan bukit dari seni CSS.',
+    name: 'Senja di Taman', state: 'live', art: 'art-sunrise', photo: '/ai-senja-cover.jpg', demo: DEMO_URL,
+    desc: 'Tema pertama — sudah live. Hangat dan tenang, dengan motif matahari dan bukit dari seni CSS di dalam tema.',
   },
   {
     name: 'Khusyuk', state: 'live', art: 'art-khusyuk', demo: `${DEMO_URL}?theme=khusyuk`,
@@ -127,7 +127,9 @@ function Themes() {
       <div className="theme-grid">
         {THEMES.map((t) => (
           <article key={t.name} className={`theme-card${t.state === 'soon' ? ' theme-soon' : ''}`}>
-            {t.art
+            {t.photo
+              ? <div className="theme-art theme-art-photo"><img src={t.photo} alt="Contoh undangan tema Senja di Taman — pasangan fiktif" /><span className="theme-photo-label">Foto contoh (AI, pasangan fiktif)</span></div>
+              : t.art
               ? <div className={`theme-art ${t.art}`} aria-hidden="true">{t.art === 'art-sunrise' && <div className="sun" />}</div>
               : <div className="theme-art theme-art-empty" aria-hidden="true"><span>Segera hadir</span></div>}
             <div className="theme-body">

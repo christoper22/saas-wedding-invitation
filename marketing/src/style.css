@@ -255,6 +255,19 @@ h2 i { color: var(--brand-mawar); font-weight: 400; }
   overflow: hidden;
 }
 .theme-art { position: relative; min-height: 220px; overflow: hidden; }
+.theme-art-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-photo-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 7px 10px;
+  background: rgba(22, 29, 24, 0.88);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
 .theme-art .sun { width: 100px; height: 100px; }
 /* .art-sunrise adalah SENI TEMA (lihat catatan di .hero-art). */
 .art-sunrise { background: radial-gradient(circle at 55% 42%, #FFE7AC 0 16%, transparent 17%), linear-gradient(160deg, #E6A982 0 50%, #8C9F7C 50% 72%, #395843 72%); }
