@@ -46,11 +46,17 @@ function Hero() {
         </div>
         <p className="hero-note">Demo live: undangan fiktif Aksara &amp; Kirana (SAMPLE), Sabtu, 20 Maret 2027.</p>
       </div>
-      <div className="hero-art" aria-hidden="true">
-        <div className="sun" />
-        <div className="hill hill-back" />
-        <div className="hill hill-front" />
-        <span className="art-stamp">SENJA DI TAMAN</span>
+      <div className="hero-art">
+        <div className="hero-art-decor" aria-hidden="true">
+          <div className="sun" />
+          <div className="hill hill-back" />
+          <div className="hill hill-front" />
+          <span className="art-stamp">SENJA DI TAMAN</span>
+        </div>
+        <figure className="hero-photo">
+          <img src="/ai-senja-cover.jpg" alt="Contoh undangan tema Senja di Taman — pasangan fiktif" />
+          <span className="theme-photo-label">Foto contoh (AI, pasangan fiktif)</span>
+        </figure>
       </div>
     </section>
   );
@@ -63,10 +69,16 @@ function Demo() {
       <h2>Demo Live</h2>
       <p className="lead">Ini undangan yang benar-benar berjalan. Buka dan coba sendiri — cover, hitung mundur, jadwal, lokasi, galeri, dan RSVP.</p>
       <div className="demo-card">
-        <div className="demo-art" aria-hidden="true">
-          <div className="sun" />
-          <div className="hill hill-back" />
-          <div className="hill hill-front" />
+        <div className="demo-art">
+          <div className="demo-art-decor" aria-hidden="true">
+            <div className="sun" />
+            <div className="hill hill-back" />
+            <div className="hill hill-front" />
+          </div>
+          <figure className="demo-photo">
+            <img src="/ai-senja-cover.jpg" alt="Contoh undangan tema Senja di Taman — pasangan fiktif" />
+            <span className="theme-photo-label">Foto contoh (AI, pasangan fiktif)</span>
+          </figure>
         </div>
         <div className="demo-body">
           <p className="demo-theme">Senja di Taman</p>
@@ -80,7 +92,11 @@ function Demo() {
 }
 
 const STEPS = [
-  { n: '1', title: 'Pilih tema', text: 'Pilih dari galeri tema, mulai dari Senja di Taman.' },
+  { n: '1', title: 'Pilih tema', text: 'Pilih dari galeri tema, mulai dari Senja di Taman.', photos: [
+    { src: '/ai-senja-cover.jpg', alt: 'Contoh undangan tema Senja di Taman — pasangan fiktif' },
+    { src: '/ai-khusyuk-cover.jpg', alt: 'Contoh undangan tema Khusyuk — pasangan fiktif' },
+    { src: '/ai-ruang-putih-cover.jpg', alt: 'Contoh undangan tema Ruang Putih — pasangan fiktif' },
+  ] },
   { n: '2', title: 'Isi detail acara', text: 'Nama, tanggal, lokasi, dan foto, semua bisa diisi dari HP.' },
   { n: '3', title: 'Bagikan tautan', text: 'Kirim tautan undangan ke tamu lewat chat, selesai.' },
 ];
@@ -96,6 +112,16 @@ function HowItWorks() {
             <span className="step-num">{s.n}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
+            {s.photos && (
+              <>
+                <div className="step-thumbs">
+                  {s.photos.map((ph) => (
+                    <img key={ph.src} src={ph.src} alt={ph.alt} />
+                  ))}
+                </div>
+                <p className="step-thumbs-label">Foto contoh (AI, pasangan fiktif)</p>
+              </>
+            )}
           </li>
         ))}
       </ol>
